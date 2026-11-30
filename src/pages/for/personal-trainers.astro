@@ -8,7 +8,7 @@ import { fitqii } from "../../data/comparisons";
 
 const path = "/for/personal-trainers";
 const crumb = "Personal trainers";
-const title = "Invoice and fee collection app for personal trainers in India";
+const title = "Invoice app for personal trainers in India";
 const description =
   "An invoice and fee collection app for personal trainers in India: send session-pack invoices on WhatsApp with a UPI pay link, count sessions and send reminders.";
 
@@ -80,13 +80,13 @@ const faqs = [
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
+    "@type": "Article",
+    headline: "Invoice and fee collection app for personal trainers in India",
     description,
-    url: `${SITE.url}${path}`,
     inLanguage: "en-IN",
     datePublished: publishedISO,
     dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
     about: { "@type": "Thing", name: "Personal training fee collection" },
     audience: {
@@ -94,6 +94,7 @@ const schema = [
       audienceType: "Freelance personal trainers in India",
       geographicArea: { "@type": "Country", name: "India" },
     },
+    author: orgRef,
     publisher: orgRef,
   },
   {

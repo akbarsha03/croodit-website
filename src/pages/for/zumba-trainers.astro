@@ -8,7 +8,7 @@ import { fitqii } from "../../data/comparisons";
 
 const path = "/for/zumba-trainers";
 const crumb = "Zumba trainers";
-const title = "Invoice app for Zumba trainers in India — class-pack fees on WhatsApp";
+const title = "Invoice app for Zumba trainers in India";
 const description =
   "Collect class-pack fees from two Zumba batches without chasing 24 people. WhatsApp invoices with a UPI pay link, pack countdowns, reminders you send.";
 
@@ -83,13 +83,13 @@ const faqs = [
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
+    "@type": "Article",
+    headline: title,
     description,
-    url: `${SITE.url}${path}`,
     inLanguage: "en-IN",
     datePublished: publishedISO,
     dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
     about: { "@type": "Thing", name: "Zumba class fee collection" },
     audience: {
@@ -97,6 +97,7 @@ const schema = [
       audienceType: "Zumba and dance fitness instructors in India",
       geographicArea: { "@type": "Country", name: "India" },
     },
+    author: orgRef,
     publisher: orgRef,
   },
   {
@@ -215,7 +216,9 @@ const schema = [
     <p>
       <strong>If you teach your own batches and people pay you directly</strong> — one studio or a rented
       hall, monthly packs, drop-ins, the occasional bridal batch — Croodit is built for precisely that. It
-      assumes one person doing the teaching and the invoicing, and it assumes a phone rather than a desk.
+      assumes one person doing the teaching and the invoicing, and it assumes a phone rather than a desk. If
+      you prefer logging sessions by texting a WhatsApp chat assistant or are on an iPhone today, see
+      {" "}<a href="/croodit-vs-bhar-do">Croodit vs Bhar Do</a>.
     </p>
     <p>
       <strong>If you run a studio with several instructors on payroll</strong>, this is the wrong shape.

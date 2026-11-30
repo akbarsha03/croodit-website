@@ -8,7 +8,7 @@ import { fitqii } from "../../data/comparisons";
 
 const path = "/for/yoga-teachers";
 const crumb = "Yoga teachers";
-const title = "Billing app for yoga teachers in India — per-client rates, WhatsApp and UPI";
+const title = "Billing app for yoga teachers in India";
 const description =
   "A billing app for yoga teachers in India: one rate per student for home, studio and corporate classes, invoices on WhatsApp with UPI, GST only if due.";
 
@@ -85,13 +85,13 @@ const faqs = [
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
+    "@type": "Article",
+    headline: title,
     description,
-    url: `${SITE.url}${path}`,
     inLanguage: "en-IN",
     datePublished: publishedISO,
     dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
     about: { "@type": "Thing", name: "Yoga class fee tracking" },
     audience: {
@@ -99,6 +99,7 @@ const schema = [
       audienceType: "Yoga teachers and instructors in India",
       geographicArea: { "@type": "Country", name: "India" },
     },
+    author: orgRef,
     publisher: orgRef,
   },
   {
@@ -200,7 +201,9 @@ const schema = [
     <p>
       <strong>If you teach on your own</strong> — your own students, your own rates, paid to your own UPI ID
       — this is the shape Croodit assumes. It works the same whether you have four students or forty, and
-      whether you teach in a rented hall, in homes or over a video call.
+      whether you teach in a rented hall, in homes or over a video call. If you prefer logging sessions by
+      texting a WhatsApp chat assistant or are on an iPhone today, see
+      {" "}<a href="/croodit-vs-bhar-do">Croodit vs Bhar Do</a>.
     </p>
     <p>
       <strong>If you run a studio where students book classes themselves</strong>, you want a booking
