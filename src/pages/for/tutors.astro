@@ -7,7 +7,7 @@ import { professions } from "../../data/professions";
 
 const path = "/for/tutors";
 const crumb = "Tutors and tuition teachers";
-const title = "Invoice app for tutors and coaching classes in India — parent WhatsApp and UPI";
+const title = "Invoice app for tutors & coaching classes in India";
 const description =
   "An invoice app for tutors and coaching classes in India: bill the parent on WhatsApp with a UPI pay link, per subject or term, and send reminders yourself.";
 
@@ -84,13 +84,13 @@ const faqs = [
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
+    "@type": "Article",
+    headline: "Invoice app for tutors and coaching classes in India",
     description,
-    url: `${SITE.url}${path}`,
     inLanguage: "en-IN",
     datePublished: publishedISO,
     dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
     about: { "@type": "Thing", name: "Tuition fee collection" },
     audience: {
@@ -98,6 +98,7 @@ const schema = [
       audienceType: "Private tutors and tuition teachers in India",
       geographicArea: { "@type": "Country", name: "India" },
     },
+    author: orgRef,
     publisher: orgRef,
   },
   {

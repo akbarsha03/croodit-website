@@ -7,7 +7,7 @@ import { professions } from "../../data/professions";
 
 const path = "/for/photographers";
 const crumb = "Photographers";
-const title = "Invoice app for photographers in India — advance and balance on WhatsApp";
+const title = "Invoice app for photographers in India";
 const description =
   "An invoice app for photographers in India: send the booking advance and the balance as WhatsApp invoices with a UPI pay link, and send reminders yourself.";
 
@@ -88,13 +88,13 @@ const faqs = [
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
+    "@type": "Article",
+    headline: title,
     description,
-    url: `${SITE.url}${path}`,
     inLanguage: "en-IN",
     datePublished: publishedISO,
     dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
     about: { "@type": "Thing", name: "Photography booking advance and balance invoicing" },
     audience: {
@@ -102,6 +102,7 @@ const schema = [
       audienceType: "Wedding, event and portrait photographers in India",
       geographicArea: { "@type": "Country", name: "India" },
     },
+    author: orgRef,
     publisher: orgRef,
   },
   {

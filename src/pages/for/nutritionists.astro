@@ -8,7 +8,7 @@ import { fitqii } from "../../data/comparisons";
 
 const path = "/for/nutritionists";
 const crumb = "Nutritionists and dietitians";
-const title = "Invoice app for nutritionists and dietitians in India — WhatsApp and UPI";
+const title = "Invoice app for nutritionists & dietitians (India)";
 const description =
   "An invoice app for nutritionists and dietitians in India: send programme invoices on WhatsApp with a UPI pay link, track expiry dates and draft renewals.";
 
@@ -93,13 +93,13 @@ const faqs = [
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
+    "@type": "Article",
+    headline: title,
     description,
-    url: `${SITE.url}${path}`,
     inLanguage: "en-IN",
     datePublished: publishedISO,
     dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
     about: { "@type": "Thing", name: "Nutrition programme invoicing and renewal tracking" },
     audience: {
@@ -107,6 +107,7 @@ const schema = [
       audienceType: "Nutritionists, dietitians and health coaches in private practice in India",
       geographicArea: { "@type": "Country", name: "India" },
     },
+    author: orgRef,
     publisher: orgRef,
   },
   {
