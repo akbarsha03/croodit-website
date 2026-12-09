@@ -9,10 +9,11 @@ const path = "/answers/how-to-send-an-invoice-on-whatsapp";
 const crumb = "How to send an invoice on WhatsApp";
 const title = "How to send an invoice on WhatsApp with a UPI link";
 const description =
-  "The free way to send an invoice on WhatsApp with a UPI pay link, with no Business API or payment gateway. The upi:// link field by field, and what breaks.";
+  "Send a WhatsApp invoice with a clickable UPI pay link in India: hosted link vs payment gateway vs dynamic QR, why upi:// breaks in chat, and free setup.";
 
-const updatedISO = "2026-09-07";
-const updatedHuman = "7 September 2026";
+const publishedISO = "2026-09-07";
+const updatedISO = "2026-12-09";
+const updatedHuman = "9 December 2026";
 
 
 const upiFields = [
@@ -49,6 +50,10 @@ const steps = [
 
 const faqs = [
   {
+    q: "How do I send an invoice on WhatsApp with a clickable UPI payment link in India?",
+    a: `Use one of three routes: a WhatsApp invoicing app like Croodit that sends a PDF and a clickable https:// pay page pointing to your own UPI ID (zero gateway fees), a Razorpay or Cashfree payment link attached beside your PDF, or a dynamic UPI QR image. Raw upi:// links render as plain, non-tappable text inside WhatsApp, so pairing a clickable https:// link with a QR code and plain-text UPI ID ensures every client can pay on Android or iPhone.`,
+  },
+  {
     q: "Do I need WhatsApp Business or the WhatsApp Business API to send an invoice?",
     a: "No. You can send an invoice from the ordinary WhatsApp on your phone, from your own number. The WhatsApp Business API is built for companies sending template messages at volume through a provider, and it is priced and approved for that. A trainer invoicing twelve clients a month does not need it, and the client sees a friendlier chat without it.",
   },
@@ -58,7 +63,7 @@ const faqs = [
   },
   {
     q: "Why is my upi:// link showing up as plain text in WhatsApp instead of a tappable link?",
-    a: "WhatsApp only auto-links http and https URLs dependably. Custom schemes like upi:// often render as plain text, and behaviour differs between Android and iPhone. That is why the practical version of this message includes three things: the link, your UPI ID as copyable text, and a QR image. Something in that set will work on every client's phone.",
+    a: "WhatsApp only auto-links http:// and https:// URLs dependably. Custom schemes like upi:// often render as plain text, and behaviour differs between Android and iPhone. That is why a hosted https:// pay page, a dynamic UPI QR image, or your UPI ID as copyable text alongside the PDF works reliably where a bare upi:// string does not.",
   },
   {
     q: "I teach three Zumba batches and twelve people pay me monthly — how do I stop chasing them every month?",
@@ -77,7 +82,7 @@ const schema = [
     headline: title,
     description,
     inLanguage: "en-IN",
-    datePublished: updatedISO,
+    datePublished: publishedISO,
     dateModified: updatedISO,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
     author: orgRef,
@@ -135,15 +140,48 @@ const schema = [
     </nav>
     <h1>How to send an invoice on WhatsApp with a UPI payment link</h1>
     <p class="lede">
-      To send an invoice on WhatsApp in India, attach the invoice as a PDF and put a UPI pay link built from
-      your own UPI ID in the same message. You do not need WhatsApp Business, the WhatsApp Business API or a
-      payment gateway. The money moves bank to bank and nobody takes a cut.
+      To send an invoice on WhatsApp with a UPI payment link in India, use a WhatsApp invoicing app like Croodit
+      (hosted PDF plus a clickable <code>https://</code> pay link), a payment gateway link (Razorpay or Cashfree)
+      with a PDF, or a dynamic UPI QR image—because raw <code>upi://</code> links are not clickable in WhatsApp
+      chats.
     </p>
     <p style="font-size:14px;color:var(--t-50)">
       Last updated {updatedHuman} · Written for solo trainers, coaches, tutors and creators in India
     </p>
 
-    <h2>The free way, in four steps</h2>
+    <h2>Three ways to send a WhatsApp invoice with UPI (and why <code>upi://</code> breaks)</h2>
+    <p>
+      WhatsApp only auto-links <code>http://</code> and <code>https://</code> web addresses reliably. If you paste
+      a raw <code>upi://pay?...</code> intent string straight into a chat, WhatsApp treats it as plain text on most
+      phones—clients see a string they cannot tap. Here is how the three real-world options handle that:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Clickable in WhatsApp?</th><th>Gateway fee</th><th>Best for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>WhatsApp invoicing app with hosted <code>https://</code> link</strong> (e.g. Croodit)</td>
+          <td>Yes — opens a mobile pay page with UPI button, QR &amp; UPI ID</td>
+          <td>₹0 (straight to your UPI ID)</td>
+          <td>Solo trainers, coaches, tutors &amp; creators billing monthly or by pack</td>
+        </tr>
+        <tr>
+          <td><strong>Payment gateway link</strong> (Razorpay, Cashfree) + manual PDF</td>
+          <td>Yes — standard <code>https://</code> checkout link</td>
+          <td>~2% per transaction</td>
+          <td>Businesses needing cards, netbanking, EMI or API reconciliation</td>
+        </tr>
+        <tr>
+          <td><strong>Dynamic UPI QR image</strong> + manual PDF (or raw <code>upi://</code>)</td>
+          <td>QR scans/uploads in UPI apps; raw <code>upi://</code> is plain text</td>
+          <td>₹0 (straight to your UPI ID)</td>
+          <td>Anyone sending fewer than ~5 invoices a month by hand</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>The free manual way, in four steps</h2>
     {steps.map((s, i) => (
       <div id={`step-${i + 1}`}>
         <h3 style="font-size:18px;letter-spacing:-0.02em;margin-top:14px">{i + 1}. {s.name}</h3>
@@ -233,7 +271,8 @@ const schema = [
     <p>
       It is free forever for up to {SITE.freeClients} clients, with unlimited invoices and reminders to them and
       no card needed. Croodit Pro lifts that to unlimited clients at ₹{SITE.pro.monthly} a month or
-      ₹{SITE.pro.yearly.toLocaleString("en-IN")} a year, after a {SITE.pro.trialDays}-day free trial.
+      ₹{SITE.pro.yearly.toLocaleString("en-IN")} a year, after a {SITE.pro.trialDays}-day free trial. Croodit is
+      live on Android via Google Play, with iPhone on the waitlist, and GST is optional and off by default.
     </p>
 
     <h2>Questions people ask before they try this</h2>
