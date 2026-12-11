@@ -1,0 +1,282 @@
+---
+import Base from "../../layouts/Base.astro";
+import Mark from "../../components/Mark.astro";
+import { SITE, playLink, iphoneHref, iphoneLabel } from "../../site";
+import { breadcrumb, orgRef } from "../../data/schema";
+import { professions } from "../../data/professions";
+
+const path = "/for/makeup-artists";
+const crumb = "Makeup artists";
+const title = "Invoice app for makeup artists in India";
+const description =
+  "An invoice app for makeup artists in India: send bridal trial, booking advance and balance invoices on WhatsApp with a UPI pay link and reminders.";
+
+const publishedISO = "2026-12-11";
+const updatedISO = "2026-12-11";
+const updatedHuman = "11 December 2026";
+
+const others = professions.filter((p) => p.slug !== "makeup-artists");
+
+const bookings = [
+  [
+    "Bridal trial",
+    "₹4,000, paid on the trial day",
+    "Usually happens weeks before the wedding. If you adjust the trial fee against the final bridal package, keep it as its own paid invoice so the deduction is clear.",
+  ],
+  [
+    "HD or airbrush bridal booking",
+    "₹30,000 — ₹10,000 advance, ₹20,000 before the wedding morning",
+    "Booked four to nine months ahead. The advance locks the date; the balance is due before the brush touches the face, not after the pheras.",
+  ],
+  [
+    "Engagement, mehendi or reception look",
+    "₹18,000 — ₹6,000 advance",
+    "Often added by the same bride weeks after the wedding date was blocked, or paid by a different family member. Another invoice under the same client record.",
+  ],
+  [
+    "Sider and family makeup",
+    "₹3,500 per face × 4 family members",
+    "Confirmed late, or expanded at the venue when two aunts decide to get ready too. Saved per-face packages turn a messy venue add-on into one clean invoice.",
+  ],
+  [
+    "Early-morning call time or outstation travel",
+    "₹3,000 surcharge or cab/stay reimbursement",
+    "A 4:30am reporting time or an outstation venue changes the cost of the morning. Itemise it on the invoice so it is never argued about at checkout.",
+  ],
+  [
+    "Salon walk-ins with staff commissions",
+    "Daily chair appointments",
+    "Needs an appointment calendar, chair scheduling and staff payouts — the one shape on this list Croodit is the wrong tool for. See below.",
+  ],
+];
+
+const faqs = [
+  {
+    q: "Is there an invoice app for makeup artists in India that handles bridal trials, booking advances and balance payments?",
+    a: `Yes — Croodit is built for solo freelance makeup artists in India who are paid by brides and families over Unified Payments Interface (UPI). Most results for this search are either salon POS suites with staff commissions (Invoay, MakeMyGlow), dedicated bridal CRMs with team payouts (LaganBook, Wedza, Glammery), or stock-based GST billing apps (Vyapar, myBillBook, Zoho Invoice). Croodit saves your bridal, trial and sider packages once, sends each stage as its own WhatsApp invoice with a UPI pay link to your own UPI ID, tracks what is outstanding across your wedding calendar, and drafts the reminder for you to send — never messaging a bride automatically. It is free for up to ${SITE.freeClients} clients, and Croodit Pro is ₹${SITE.pro.monthly} a month or ₹${SITE.pro.yearly.toLocaleString("en-IN")} a year after a ${SITE.pro.trialDays}-day free trial. Android is live on Google Play; the iPhone app comes later.`,
+  },
+  {
+    q: "I take a ₹10,000 advance to block a wedding date — how do I send that on WhatsApp without sounding awkward?",
+    a: "Send the advance as its own invoice rather than a plain text message with your UPI ID. In Croodit you tap your saved bridal advance package, pick the bride from your contacts, and share a branded PDF invoice with a clickable UPI pay link into her WhatsApp chat in about 30 seconds. A number typed in a chat bubble invites negotiation; an invoice with the wedding date and the non-refundable advance amount reads as a normal booking term.",
+  },
+  {
+    q: "Can I put the trial fee, the advance paid and the remaining balance on one invoice?",
+    a: "No — Croodit has no deposit or split-payment field, so you raise separate invoices under the same client instead. Send one invoice for the bridal trial, one for the booking advance when you lock the date, and one for the remaining balance when it falls due. All three stay under that bride's record, so you can see what has been paid and what is still pending without leaving an invoice half-paid for six months.",
+  },
+  {
+    q: "A bride paid her advance in May for a December wedding — will Croodit keep reminding her for the balance all year?",
+    a: "Only if you send the balance invoice in May, so raise it when the balance is actually due. Croodit's day 3, day 7 and day 10 reminder notifications count from the day an invoice is sent. Send the balance invoice a week before the wedding or on the morning before you start, depending on your terms. And every reminder is a notification to you with the message drafted — Croodit never sends a WhatsApp message to a client by itself.",
+  },
+  {
+    q: "How do I bill extra sider makeups or saree draping added at the venue?",
+    a: "Save your per-face sider makeup, hairstyling and saree-draping rates as packages in Croodit once. When two extra relatives ask to get ready at 6am, you tap those items and send a fresh WhatsApp invoice to the bride or the family coordinator in 30 seconds instead of trying to remember the extra ₹7,000 after packing your kit.",
+  },
+  {
+    q: "What if the bride's family pays the wedding-morning balance in cash instead of UPI?",
+    a: "Mark the invoice paid by hand in Croodit and it drops off your pending list immediately. Your outstanding tracker stays accurate whether the balance came through GPay, PhonePe, Paytm or cash in an envelope.",
+  },
+  {
+    q: "Does Croodit include bridal booking contracts, slot calendars or assistant payouts?",
+    a: "No. Croodit is an invoicing and payment-tracking app, not a bridal studio CRM. It does not hold a calendar of open dates, generate e-signed cancellation contracts, or split commissions with hairstylists and draping assistants. If you run a multi-artist team or need signed contracts and split-payment proformas in one place, a dedicated bridal CRM like LaganBook or Wedza, or a contract-ready tool like Riffit, is the better fit.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    inLanguage: "en-IN",
+    datePublished: publishedISO,
+    dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
+    isPartOf: { "@type": "CollectionPage", "@id": `${SITE.url}/for` },
+    about: { "@type": "Thing", name: "Bridal trial, advance and balance invoicing for makeup artists" },
+    audience: {
+      "@type": "Audience",
+      audienceType: "Bridal and freelance makeup artists in India",
+      geographicArea: { "@type": "Country", name: "India" },
+    },
+    author: orgRef,
+    publisher: orgRef,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  breadcrumb([
+    ["Croodit", "/"],
+    ["Who it's for", "/for"],
+    [crumb, path],
+  ]),
+];
+---
+
+<Base title={`${title} — Croodit`} description={description} path={path} schema={schema}>
+  <article class="wrap prose">
+    <nav class="eyebrow" aria-label="Breadcrumb" style="color:#6B4EFF">
+      <a href="/" style="color:inherit">Croodit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="/for" style="color:inherit">Who it's for</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span>{crumb}</span>
+    </nav>
+    <h1>Invoice app for makeup artists in India</h1>
+    <p class="lede">
+      Croodit is an invoice app for solo makeup artists in India who bill bridal trials, booking advances
+      and wedding-morning balances over WhatsApp. Save your bridal and sider packages once, send each invoice
+      with a Unified Payments Interface (UPI) pay link in 30 seconds, track pending balances across your
+      wedding dates, and press send on reminders yourself.
+    </p>
+    <p style="font-size:14px;color:var(--t-50)">
+      Last updated {updatedHuman} · Free forever for up to {SITE.freeClients} clients
+    </p>
+
+    <h2>A bridal booking is three payments, not a monthly fee</h2>
+    <p>
+      Most solo service businesses bill the same people every month. A freelance makeup artist works off a
+      wedding diary instead: a paid trial in August, a booking advance in September to lock a December date,
+      and the balance due before you open your kit on the wedding morning — plus extra sider faces added when
+      three cousins decide at 6am that they want hair and draping too.
+    </p>
+    <p>
+      That is where chats and spreadsheets break down. You send a UPI QR screenshot for the advance, keep the
+      trial deduction in your head, and feel awkward asking the bride's sister for the remaining ₹20,000 while
+      everyone is rushing to the mandap. Meanwhile, GST billing apps built for shops — <strong>Vyapar</strong>,
+      <strong>myBillBook</strong>, <strong>Zoho Invoice</strong> — are built around stock items and a back
+      office rather than one artist working out of a kit bag.
+    </p>
+
+    <h2>The bookings, and what each one does to your cash</h2>
+    <table>
+      <thead>
+        <tr><th>Booking</th><th>Worked example</th><th>What's different about it</th></tr>
+      </thead>
+      <tbody>
+        {bookings.map(([name, price, what]) => (
+          <tr><td><strong>{name}</strong></td><td>{price}</td><td>{what}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--t-50)">
+      Amounts are an illustration of the shape, not a recommended rate card. Set your own.
+    </p>
+
+    <h2>What Croodit does about it</h2>
+    <ul>
+      <li>
+        <strong>Separate invoices, one bride record.</strong> Croodit has no deposit field — you send the
+        trial, the booking advance and the final balance as their own invoices under the same client. Each
+        one is marked paid on its own, so you never have a half-paid bill sitting open for six months.
+      </li>
+      <li>
+        <strong>Saved bridal, sider and travel packages.</strong> Save HD Bridal, Airbrush Bridal, Trial,
+        Sider Makeup, Saree Draping and Early-Morning Call Time once. When the bride's mother adds two extra
+        faces at the venue, raising the invoice takes 30 seconds.
+      </li>
+      <li>
+        <strong>One pending list across your wedding season.</strong> See every paid, pending and overdue
+        invoice across every upcoming wedding date in one place instead of scrolling through five WhatsApp
+        threads.
+      </li>
+      <li>
+        <strong>UPI direct or cash at the venue.</strong> Money goes straight to your own UPI ID with no
+        gateway cut, and if the family hands over the balance in cash before you start, mark it paid by hand.
+      </li>
+      <li>
+        <strong>Reminders drafted for you, never sent automatically.</strong> On day 3, 7 and 10 after an
+        unpaid invoice, Croodit notifies <em>you</em> with the follow-up already written. <strong>Croodit
+        never messages a client by itself</strong> — an automated chaser landing in a bride's WhatsApp on her
+        haldi morning is not a message any artist wants sent on autopilot.
+      </li>
+    </ul>
+    <p>
+      Two features on the homepage are not for you: the class-pack countdown and attendance register are built
+      for batch trainers. You can ignore them completely.
+    </p>
+
+    <h2>Who this fits, and who it doesn't</h2>
+    <p>
+      <strong>If you are a solo freelance makeup artist</strong> — bridal, party, editorial or pre-wedding
+      shoots — paid directly by brides and families over UPI or cash, Croodit fits because it keeps your
+      packages, advances and pending balances clean without turning your phone into a salon ERP.
+    </p>
+    <p>
+      <strong>If you run a salon with staff and chair schedules</strong>, buy salon software instead.
+      <strong>Invoay</strong> and <strong>MakeMyGlow</strong> handle appointment calendars, walk-in POS
+      billing and staff commissions, none of which Croodit does.
+    </p>
+    <p>
+      <strong>If you lead a bridal team and need contracts or assistant payouts</strong>, look at a dedicated
+      bridal CRM such as <strong>LaganBook</strong>, <strong>Wedza</strong> or <strong>Glammery</strong>,
+      which track team wages and multi-event split breakdowns, or compare contract-ready invoicing in
+      <a href="/croodit-vs-riffit">Croodit vs Riffit</a>. Croodit has one user, no slot calendar and no
+      e-signed contracts.
+    </p>
+    <p>
+      <strong>If you mostly bill production houses or agencies</strong> against purchase orders and 30-day
+      credit terms, use email-first business invoicing like <strong>Refrens</strong> or
+      <strong>Zoho Invoice</strong>.
+    </p>
+
+    <h2>What it costs, and the honest catch for bridal artists</h2>
+    <p>
+      Free forever for up to {SITE.freeClients} clients, with unlimited invoices and reminders and no card.
+      Just like <a href="/for/photographers">photographers</a>, a busy bridal artist takes new brides every
+      month rather than keeping the same regulars all year, so you will pass {SITE.freeClients} clients early
+      in the season — treat the free tier as a real trial before upgrading.
+    </p>
+    <p>
+      Croodit Pro unlocks unlimited clients at ₹{SITE.pro.monthly} a month or
+      ₹{SITE.pro.yearly.toLocaleString("en-IN")} a year, after a {SITE.pro.trialDays}-day free trial — less
+      than half of a single sider makeup face for the whole year. Money goes straight to your own UPI ID;
+      Croodit is not a payment gateway, holds nothing and takes no cut. GST is optional and off by default.
+    </p>
+    <p>
+      Croodit is <a href={playLink(Astro.url.pathname, "body")}>live on Google Play</a> for Android phones;
+      the iPhone app comes later. On an iPhone, the manual method works today:
+      <a href="/answers/how-to-send-an-invoice-on-whatsapp">how to send an invoice on WhatsApp with a UPI
+      payment link</a>. And when a post-event balance is overdue, read
+      <a href="/answers/how-to-ask-a-client-for-payment-politely">how to ask a client for payment
+      politely</a>.
+    </p>
+
+    <h2>Questions makeup artists ask</h2>
+    <div class="faq__list" style="margin-top:6px">
+      {faqs.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <h2>Not a makeup artist?</h2>
+    <p>
+      The app is the same; the packages and the awkwardness differ.
+      {others.map((p, i) => (
+        <span>{i > 0 ? " " : ""}<a href={`/for/${p.slug}`}>{p.label}</a>{i < others.length - 1 ? ", " : ". "}</span>
+      ))}
+      Or see <a href="/for">everyone Croodit is built for</a>.
+    </p>
+  </article>
+
+  <section class="wrap final">
+    <div class="final__box">
+      <div class="blob blob--violet anim-blobA" style="width:520px;height:520px;top:-260px;right:-160px;filter:blur(60px);opacity:.7"></div>
+      <div class="final__logo"><Mark id="p1" width={50} /></div>
+      <h2>Lock the date. <span>Collect the balance before the brush.</span></h2>
+      <p>Free forever for up to {SITE.freeClients} clients. You still press send — always.</p>
+      <div class="final__cta">
+        <a href={playLink(Astro.url.pathname, "final")} class="btn btn--lime">Get it on Google Play</a>
+        <a href={iphoneHref} class="btn btn--glass">{iphoneLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>
