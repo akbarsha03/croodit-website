@@ -53,4 +53,12 @@ export const professions = [
     blurb:
       "One booking paid in two parts, months apart. A ₹25,000 advance blocks the date and the ₹60,000 balance falls due before delivery — so your money is a diary of jobs, not a month. Two invoices, one client, one outstanding list.",
   },
+  {
+    slug: "makeup-artists",
+    emoji: "💄",
+    label: "Makeup artists",
+    headline: "Invoice app for makeup artists in India",
+    blurb:
+      "A paid bridal trial, a booking advance months ahead, and a wedding-morning balance plus venue sider add-ons. Separate invoices under one bride record, UPI or cash, and reminders you press send on.",
+  },
 ] as const;
