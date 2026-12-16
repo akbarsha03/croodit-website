@@ -10,6 +10,7 @@ export const answers = [
   { slug: "is-a-upi-screenshot-proof-of-payment", question: "A client sent me a UPI payment screenshot — is that proof they paid?" },
   { slug: "how-to-track-who-paid-me-on-upi", question: "How do I track who paid me on UPI when everyone pays the same amount?" },
   { slug: "how-to-ask-a-client-for-payment-politely", question: "How do I ask a client for payment politely?" },
+  { slug: "best-app-to-send-payment-reminders-to-clients-india", question: "What is the best app to send payment reminders to clients in India?" },
   { slug: "will-i-get-a-gst-notice-for-taking-fees-on-upi", question: "Will I get a GST or income tax notice if I take class fees on UPI?" },
   { slug: "how-to-raise-your-class-fees-without-losing-clients", question: "How do I tell my students I'm raising the fees?" },
 ];
