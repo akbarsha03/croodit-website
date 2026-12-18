@@ -1,0 +1,282 @@
+---
+import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
+import MoreComparisons from "../components/MoreComparisons.astro";
+import { SITE, playLink, iphoneHref, iphoneLabel } from "../site";
+import { breadcrumb, orgRef } from "../data/schema";
+import { groverhq } from "../data/comparisons";
+import { professions } from "../data/professions";
+
+const path = "/croodit-vs-reminders-by-groverhq";
+const crumb = "Croodit vs Reminders by GroverHQ";
+const title = "Croodit vs Reminders by GroverHQ: payment apps";
+const description =
+  "Both Croodit and Reminders by GroverHQ never auto-send WhatsApp messages — you tap Send. Free ad-supported reminders vs PDF invoices, UPI links & packs.";
+
+const publishedISO = "2026-12-18";
+const updatedISO = groverhq.verified;
+const updatedHuman = groverhq.verifiedHuman;
+
+const yearly = SITE.pro.yearly.toLocaleString("en-IN");
+
+const rows = [
+  [
+    "Core rule on sending",
+    "Nothing is ever sent automatically. When a reminder is due, it opens WhatsApp, WhatsApp Business or SMS with the message written and you tap Send.",
+    "Croodit never messages a client by itself. On day 3, 7 and 10 it notifies you with the reminder already written; you read it, edit it, and press send from your own WhatsApp.",
+  ],
+  [
+    "What the client receives",
+    "A text message in WhatsApp, WhatsApp Business or SMS containing your message and your UPI ID or payment link.",
+    "A WhatsApp message from your own number with a numbered PDF invoice and a clickable https:// Unified Payments Interface (UPI) pay link, plus QR code and UPI ID.",
+  ],
+  [
+    "PDF invoices & numbering",
+    "No — it is a reminder and follow-up utility, not an invoice generator.",
+    "Yes — creates a numbered PDF invoice with line items, optional GST (off by default), and monthly CA-ready exports (Excel, PDF, Tally) on Pro.",
+  ],
+  [
+    "UPI payment link behaviour",
+    "Pastes your UPI ID or payment link into the message text (raw upi:// links are not clickable inside WhatsApp chats; a UPI ID can be copied).",
+    "Generates a hosted https:// pay link that stays clickable inside WhatsApp on both Android and iPhone, alongside a QR code and plain-text UPI ID.",
+  ],
+  [
+    "Class packs & renewals",
+    "Recurring schedules (weekly, monthly, quarterly, half-yearly, yearly) or one-time dates.",
+    "Counts down prepaid class packs and session packs from attendance (for example, 12 sessions bought, 8 used, 4 left) with renewal prompts before zero, plus per-client saved rates.",
+  ],
+  [
+    "Contacts, greetings & channels",
+    "Imports from phone contacts or CSV spreadsheet; sends via WhatsApp, WhatsApp Business or SMS; includes birthday, anniversary and festival greeting templates.",
+    "Client roster with per-client rates and notes; sends via WhatsApp; focused strictly on invoicing and payment follow-ups.",
+  ],
+  [
+    "Account & data storage",
+    "No sign-up required. Contacts, reminders and amounts stay on your phone with Google account or file backup.",
+    "App account with cloud sync across Android devices and CA-ready exports.",
+  ],
+  [
+    "Price",
+    "Free for every feature with a small banner ad at the bottom of the screen. One-time Google Play purchase removes ads — no subscription.",
+    `Free forever for up to ${SITE.freeClients} clients, unlimited invoices and reminders. Croodit Pro is ₹${SITE.pro.monthly} a month or ₹${yearly} a year after a ${SITE.pro.trialDays}-day free trial.`,
+  ],
+  [
+    "Platform",
+    "Android 8.0+ on Google Play only. Its FAQ states there is no iPhone version.",
+    `${SITE.appStoreUrl ? "Android and iPhone apps." : "Android app live on Google Play. iPhone comes later — waitlist only."}`,
+  ],
+];
+
+const faqs = [
+  {
+    q: "Reminders by GroverHQ and Croodit both make me tap Send. What is the real difference?",
+    a: `They share the exact same human-in-the-loop rule — nothing leaves your phone unless you tap Send — but they start at different points in the month. Reminders by GroverHQ is a pure reminder utility: you add a due date and amount, and on the day it opens WhatsApp, WhatsApp Business or SMS with a text message. Croodit starts by generating a numbered PDF invoice and a hosted https:// UPI pay link, tracks paid, pending and overdue invoices, counts down class packs, and notifies you on day 3, 7 and 10 if an invoice is still unpaid.`,
+  },
+  {
+    q: "Reminders by GroverHQ is free with no client limit, while Croodit Pro is ₹199/month. Why pay for Croodit?",
+    a: `If you only need a scheduled reminder list and already handle billing in your head or a notebook, you should not pay for Croodit — Reminders by GroverHQ gives you every feature free with a small banner ad (or a one-time purchase to remove ads). You pay for Croodit Pro (₹${SITE.pro.monthly}/month or ₹${yearly}/year after a ${SITE.pro.trialDays}-day trial, once you pass ${SITE.freeClients} free clients) when you need PDF invoices, clickable https:// UPI links inside WhatsApp, class-pack countdowns, expense tracking and CA-ready exports.`,
+  },
+  {
+    q: "Does Reminders by GroverHQ create PDF invoices or track GST?",
+    a: "No. On groverhq.com/apps/reminders/, Reminders by GroverHQ is positioned strictly as a payment, renewal, rent, EMI and greeting reminder app. It tracks what you collected this month, what is due and what is overdue, but it does not generate PDF invoices or GST exports. Croodit creates PDF invoices with optional GST (off by default) and CA-ready exports in Excel, PDF and Tally format.",
+  },
+  {
+    q: "Can I use either app on an iPhone?",
+    a: SITE.appStoreUrl
+      ? "Reminders by GroverHQ states on its FAQ that there is no iPhone version (Android 8.0+ only). Croodit is live on both Google Play and the App Store."
+      : "No, not today. Reminders by GroverHQ states on its FAQ that it works on Android 8.0+ and there is no iPhone version. Croodit is live on Android via Google Play, with an iPhone waitlist open while the iOS app is being built.",
+  },
+  {
+    q: "Which one is better for a tutor, Zumba trainer or personal trainer in India?",
+    a: `If you have 10+ students or clients buying monthly batches or 12-session packs and parents or clients ask for a bill or a clickable UPI link, Croodit fits better because the invoice, pack count and day 3/7/10 follow-up live in one place. If you already know who owes what, want to bulk-import contacts from a CSV without creating an account, or also want birthday and festival templates on WhatsApp and SMS, Reminders by GroverHQ is the lighter, free choice.`,
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    inLanguage: "en-IN",
+    datePublished: publishedISO,
+    dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
+    author: orgRef,
+    publisher: orgRef,
+    about: [
+      { "@type": "SoftwareApplication", name: "Reminders by GroverHQ", applicationCategory: "BusinessApplication" },
+      { "@type": "Thing", name: "Payment Reminders" },
+      { "@type": "Thing", name: "Unified Payments Interface (UPI)" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  breadcrumb([
+    ["Croodit", "/"],
+    ["Compare", "/compare"],
+    [crumb, path],
+  ]),
+];
+---
+
+<Base title={`${title} — Croodit`} description={description} path={path} schema={schema}>
+  <article class="wrap prose">
+    <nav class="eyebrow" aria-label="Breadcrumb" style="color:#6B4EFF">
+      <a href="/" style="color:inherit">Croodit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="/compare" style="color:inherit">Compare</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span>{crumb}</span>
+    </nav>
+    <h1>Croodit vs Reminders by GroverHQ</h1>
+    <p class="lede">
+      Both Reminders by GroverHQ and Croodit share the same core rule: nothing is ever sent automatically — the
+      app writes the WhatsApp message and you tap Send. Reminders by GroverHQ is a free, ad-supported Android
+      reminder utility with CSV import and no sign-up. Croodit is a WhatsApp invoicing app with PDF bills,
+      clickable UPI links and class-pack tracking.
+    </p>
+    <p style="font-size:14px;color:var(--t-50)">
+      Published {updatedHuman} · Every Reminders by GroverHQ detail below was read from groverhq.com/apps/reminders/ on that date
+    </p>
+
+    <h2>The short answer: reminder utility vs invoicing roster</h2>
+    <p>
+      Most payment-reminder apps on Google Play try to automate WhatsApp messages or wire into a full
+      accounting ledger. Reminders by GroverHQ and Croodit both reject blind automation: a trainer or tutor
+      you see every morning should never get an automated bot message.
+    </p>
+    <p>
+      The split between them is simple. <strong>Reminders by GroverHQ</strong> starts at the follow-up: pick a
+      contact, set an amount and repeat interval, and tap Send when the alert fires. <strong>Croodit</strong>
+      starts at the invoice: generate a numbered PDF bill with a clickable Unified Payments Interface (UPI) pay
+      link, track paid and pending status, count down class packs, and draft day 3, 7 and 10 follow-ups tied to
+      each unpaid invoice.
+    </p>
+
+    <h2>What Reminders by GroverHQ is</h2>
+    <p>
+      Built by GroverHQ (Mohali, India) and live on Google Play for Android 8.0+, Reminders by GroverHQ is a
+      lightweight reminder app for tutors, gyms, landlords, agencies and insurance agents. Its product page lists
+      six core capabilities:
+    </p>
+    <ul>
+      <li><strong>Tap-to-send reminders</strong> — opens WhatsApp, WhatsApp Business or SMS with the message pre-filled and your UPI ID or payment link included; nothing sends automatically.</li>
+      <li><strong>Flexible repeats</strong> — one-time or weekly, monthly, quarterly, half-yearly and yearly schedules, with alerts before, on or after the due date.</li>
+      <li><strong>Beyond payments</strong> — editable templates for payment, fee, rent and instalment reminders, plus birthday, anniversary and festival greetings.</li>
+      <li><strong>Contacts or CSV import</strong> — add clients from phone contacts or bulk-import from a spreadsheet.</li>
+      <li><strong>On-device privacy</strong> — no account or sign-up required; data stays on your phone with Google account or file backup.</li>
+      <li><strong>No subscription</strong> — every feature is free with a small banner ad, and a one-time Google Play purchase removes ads.</li>
+    </ul>
+
+    <h2>What Croodit does not do that Reminders by GroverHQ does</h2>
+    <p>
+      Croodit does not send via SMS, does not include birthday or festival greeting templates, does not
+      bulk-import a CSV spreadsheet without sign-up, and is not unlimited for free (its free tier covers up to{" "}
+      {SITE.freeClients} clients). If you want a zero-account, zero-subscription Android utility purely to
+      schedule text nudges, Reminders by GroverHQ does that and Croodit does not.
+    </p>
+
+    <h2>What Croodit does that Reminders by GroverHQ does not</h2>
+    <p>
+      Croodit creates a numbered <strong>PDF invoice</strong> with line items and a hosted{" "}
+      <code>https://</code> UPI pay link that stays clickable inside WhatsApp (raw <code>upi://</code> links
+      render as plain text in WhatsApp chats). It counts down prepaid <strong>class packs</strong> and session
+      packs from attendance with a renewal prompt before zero, saves per-client rates, logs expenses, and exports
+      optional GST-ready summaries in Excel, PDF and Tally format.
+    </p>
+    <p>
+      It also removes the manual date-setting step for follow-ups: once you send an invoice, Croodit
+      automatically notifies you on day 3, 7 and 10 if it is still unpaid, with the message already written for
+      you to tap and send.
+    </p>
+
+    <h2>Reminders by GroverHQ and Croodit, side by side</h2>
+    <table>
+      <thead>
+        <tr><th>&nbsp;</th><th>Reminders by GroverHQ</th><th>Croodit</th></tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, g, c]) => (
+          <tr><td><strong>{label}</strong></td><td>{g}</td><td>{c}</td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Where Reminders by GroverHQ is the better choice — honestly</h2>
+    <ul>
+      <li><strong>You want it free with no client cap or subscription.</strong> Every feature is free with a small banner ad, and removing ads is a one-time purchase. Croodit is free up to {SITE.freeClients} clients, then ₹{SITE.pro.monthly}/month or ₹{yearly}/year.</li>
+      <li><strong>You do not want to create an account.</strong> Reminders by GroverHQ stores contacts, amounts and reminders locally on your phone with Google or file backup.</li>
+      <li><strong>You only need text nudges, not PDF invoices.</strong> If your clients never ask for a bill and you just need a calendar nudge to open WhatsApp or SMS, an invoicing app is extra structure you do not need.</li>
+      <li><strong>You also send festival, birthday or SMS reminders.</strong> Croodit only handles WhatsApp invoicing and payment follow-ups.</li>
+    </ul>
+
+    <h2>Where Croodit fits instead</h2>
+    <p>
+      If you are a solo Zumba trainer, yoga teacher, personal trainer or tutor with 10–30 regular clients,
+      sending a bare text message often creates two follow-up questions: <em>"Which month or pack is this
+      for?"</em> and <em>"Can you resend your UPI ID?"</em>
+    </p>
+    <p>
+      Croodit answers both in one WhatsApp message: a clean PDF invoice showing the exact package or classes,
+      plus a clickable <code>https://</code> UPI pay link that opens Google Pay, PhonePe, Paytm or BHIM with
+      the amount pre-filled — straight into your own UPI ID with zero gateway fee. And when a 12-class pack
+      hits class 10, Croodit prompts the renewal before the client quietly stops showing up.
+    </p>
+
+    <h2>Who should pick which</h2>
+    <p>
+      <strong>If you only want a free, no-sign-up Android reminder list</strong> for rent, EMIs, retainers or
+      greetings across WhatsApp and SMS, pick <strong>Reminders by GroverHQ</strong>.
+    </p>
+    <p>
+      <strong>If you want numbered PDF invoices, clickable UPI links, class-pack countdowns and day 3/7/10
+      follow-up prompts</strong> on your client roster, pick <strong>Croodit</strong>.
+    </p>
+    <p>
+      <strong>If you are comparing other options:</strong> see{" "}
+      <a href="/answers/best-app-to-send-payment-reminders-to-clients-india">our guide to the best payment reminder apps in India</a>,
+      or browse <a href="/for">who Croodit is built for</a> across{" "}
+      {professions.map((p, i) => (
+        <span>{i > 0 ? (i === professions.length - 1 ? " and " : ", ") : ""}<a href={`/for/${p.slug}`}>{p.slug === "zumba-trainers" ? p.label : p.label.toLowerCase()}</a></span>
+      ))}.
+    </p>
+
+    <h2>Questions people ask before they choose</h2>
+    <div class="faq__list" style="margin-top:6px">
+      {faqs.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <p style="font-size:14px;color:var(--t-50)">
+      Reminders by GroverHQ is a product of GroverHQ and is not affiliated with Croodit. Everything above was
+      read from groverhq.com/apps/reminders/ on {updatedHuman} and may have changed since.
+    </p>
+
+    <MoreComparisons current="croodit-vs-reminders-by-groverhq" />
+  </article>
+
+  <section class="wrap final">
+    <div class="final__box">
+      <div class="blob blob--violet anim-blobA" style="width:520px;height:520px;top:-260px;right:-160px;filter:blur(60px);opacity:.7"></div>
+      <div class="final__logo"><Mark id="a1" width={50} /></div>
+      <h2>Want the PDF invoice and the UPI link? <span>Croodit.</span></h2>
+      <p>Free forever for up to {SITE.freeClients} clients. Your packages, your UPI, your WhatsApp.</p>
+      <div class="final__cta">
+        <a href={playLink(Astro.url.pathname, "final")} class="btn btn--lime">Get it on Google Play</a>
+        <a href={iphoneHref} class="btn btn--glass">{iphoneLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>
