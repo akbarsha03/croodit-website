@@ -10,6 +10,7 @@ import {
   fitqii,
   bhardo,
   khatastudio,
+  groverhq,
   inr,
   verifiedDate,
   verifiedHuman,
@@ -19,10 +20,10 @@ const path = "/compare";
 const crumb = "Compare";
 const title = "Invoicing apps for trainers, coaches & tutors";
 const description =
-  "Software that runs your classes, or just gets you paid? Vyapar, Fitqii, Riffit, Bhar Do, KhataStudio and Croodit, priced from each company's site.";
+  "Software that runs your classes, or just gets you paid? Vyapar, Fitqii, Riffit, Bhar Do, KhataStudio, Reminders by GroverHQ and Croodit, priced from each site.";
 
 const publishedISO = "2026-09-24";
-const updatedISO = [verifiedDate, vyapar.verified, bhardo.verified, riffit.verified, khatastudio.verified].sort().at(-1)!;
+const updatedISO = [verifiedDate, vyapar.verified, bhardo.verified, riffit.verified, khatastudio.verified, groverhq.verified].sort().at(-1)!;
 const updatedHuman = new Date(updatedISO).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 
@@ -58,6 +59,12 @@ const shapes = [
     "WhatsApp-native AI invoicing and session assistant",
     bhardo.name,
     comparisons[4].href,
+  ],
+  [
+    "Only needs a tap-to-send WhatsApp or SMS text reminder from a contact list or CSV, with no PDF invoice",
+    "Free Android payment and renewal reminder utility",
+    groverhq.name,
+    comparisons[5].href,
   ],
   [
     "Comes to class, and pays the same fee again next month",
@@ -102,6 +109,13 @@ const prices = [
     "No paid plan listed — the app says it is completely free",
     khatastudio.sendsReminder,
     khatastudio.usableToday,
+  ],
+  [
+    groverhq.name,
+    groverhq.freeDescription,
+    "No subscription — one-time Google Play purchase removes banner ads",
+    groverhq.sendsReminder,
+    groverhq.usableToday,
   ],
   [
     "Croodit",
@@ -162,6 +176,7 @@ const schema = [
       { "@type": "SoftwareApplication", name: riffit.name, url: riffit.url },
       { "@type": "SoftwareApplication", name: bhardo.name, url: bhardo.url },
       { "@type": "SoftwareApplication", name: khatastudio.name, url: khatastudio.url },
+      { "@type": "SoftwareApplication", name: groverhq.name, url: groverhq.url },
     ],
     mainEntity: {
       "@type": "ItemList",

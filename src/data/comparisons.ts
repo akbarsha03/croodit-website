@@ -229,6 +229,32 @@ export const khatastudio = {
   ] as const,
 } as const;
 
+/**
+ * Reminders by GroverHQ — tap-to-send Android reminder utility (WhatsApp, WhatsApp Business, SMS).
+ * Source: groverhq.com/apps/reminders/ read on `verified`.
+ * Free with a small banner ad; one-time Google Play in-app purchase removes ads (no subscription).
+ * Android 8.0+ only ("There is no iPhone version"). Contacts and reminders stay on the phone;
+ * no sign-up, CSV import, Google/file backup. Sends nothing automatically — opens chat so you tap Send.
+ */
+export const groverhq = {
+  name: "Reminders by GroverHQ",
+  url: "https://groverhq.com/apps/reminders/",
+  verified: "2026-12-18",
+  verifiedHuman: "18 December 2026",
+  freeDescription: "Free on Google Play with a small banner ad; one-time purchase removes ads (no subscription)",
+  sendsReminder:
+    "You do. Opens WhatsApp, WhatsApp Business or SMS with the message written; you tap Send",
+  usableToday: "Android 8.0+ on Google Play only — no iPhone version",
+  features: [
+    "Payment, fee, rent, instalment and renewal reminders with your UPI ID or payment link in the text",
+    "Weekly, monthly, quarterly, half-yearly, yearly or one-time repeats",
+    "Birthday, anniversary and festival greeting templates alongside payment reminders",
+    "Add clients from phone contacts or bulk-import from a CSV spreadsheet",
+    "No sign-up — contacts, amounts and reminders stay on your phone with Google or file backup",
+    "One-time in-app purchase to remove banner ads, with no recurring subscription",
+  ] as const,
+} as const;
+
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
@@ -284,5 +310,14 @@ export const comparisons = [
     blurb:
       "Bhar Do is an AI invoicing assistant inside WhatsApp for tutors and trainers — type a session in Hinglish, get a PDF with your UPI QR, plus a client booking page. Read it if you log sessions in a chat rather than on a roster.",
     competitor: bhardo,
+  },
+  {
+    slug: "croodit-vs-reminders-by-groverhq",
+    href: "/croodit-vs-reminders-by-groverhq",
+    name: "Croodit vs Reminders by GroverHQ",
+    pole: "The reminder-utility pole",
+    blurb:
+      "Reminders by GroverHQ is a free, ad-supported Android utility for tap-to-send WhatsApp and SMS payment reminders — no sign-up, CSV import, and one-time ad removal. Read it if you only want scheduled text nudges without PDF invoices.",
+    competitor: groverhq,
   },
 ] as const;
