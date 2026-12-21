@@ -171,6 +171,7 @@ const schema = [
     dateModified: updatedISO,
     publisher: orgRef,
     about: [
+      { "@type": "MobileApplication", name: "Croodit", url: SITE.url, applicationCategory: "BusinessApplication", operatingSystem: "Android" },
       { "@type": "SoftwareApplication", name: vyapar.name, url: vyapar.url },
       { "@type": "SoftwareApplication", name: fitqii.name, url: fitqii.url },
       { "@type": "SoftwareApplication", name: riffit.name, url: riffit.url },
@@ -220,7 +221,7 @@ const schema = [
       same fee every month: you only need to get paid.
     </p>
     <p style="font-size:14px;color:var(--t-50)">
-      Last updated {updatedHuman} · Prices re-read from each company's own site: Vyapar's on {vyapar.verifiedHuman}; Fitqii's on {verifiedHuman}; Bhar Do's on {bhardo.verifiedHuman}; Riffit's on {riffit.verifiedHuman}; KhataStudio's on {khatastudio.verifiedHuman}
+      Last updated {updatedHuman} · Prices re-read from each company's own site: Vyapar's on {vyapar.verifiedHuman}; Fitqii's on {verifiedHuman}; Bhar Do's on {bhardo.verifiedHuman}; Riffit's on {riffit.verifiedHuman}; KhataStudio's on {khatastudio.verifiedHuman}; Reminders by GroverHQ's on {groverhq.verifiedHuman}
     </p>
 
     <h2>What does your client do between payments?</h2>
