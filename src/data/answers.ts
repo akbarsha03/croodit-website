@@ -5,6 +5,7 @@
  */
 export const answers = [
   { slug: "do-i-need-a-gst-number-to-send-an-invoice", question: "Do I need a GST number or a registered business to send an invoice?" },
+  { slug: "free-invoice-app-for-freelancers-in-india", question: "What is the best free invoice app for a freelancer or trainer in India?" },
   { slug: "do-i-need-whatsapp-business-to-send-invoices", question: "Do I need WhatsApp Business or the WhatsApp Business API to send invoices?" },
   { slug: "how-to-send-an-invoice-on-whatsapp", question: "How do I send an invoice on WhatsApp with a UPI payment link?" },
   { slug: "is-a-upi-screenshot-proof-of-payment", question: "A client sent me a UPI payment screenshot — is that proof they paid?" },
