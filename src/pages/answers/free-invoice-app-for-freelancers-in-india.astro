@@ -1,0 +1,250 @@
+---
+import Base from "../../layouts/Base.astro";
+import Mark from "../../components/Mark.astro";
+import MoreAnswers from "../../components/MoreAnswers.astro";
+import { SITE, playLink, iphoneHref, iphoneLabel } from "../../site";
+import { breadcrumb, orgRef } from "../../data/schema";
+import { vyapar, riffit, bhardo, khatastudio, fitqii, inr } from "../../data/comparisons";
+
+const path = "/answers/free-invoice-app-for-freelancers-in-india";
+const crumb = "Free invoice app for freelancers in India";
+const title = "Free invoice app for freelancers in India";
+const description =
+  "Compare free invoice apps for freelancers, trainers and tutors in India: client-cap vs invoice-cap limits, UPI links, WhatsApp sharing and GST.";
+
+const publishedISO = "2026-12-23";
+const updatedISO = "2026-12-23";
+const updatedHuman = "23 December 2026";
+
+const proYearly = inr(SITE.pro.yearly);
+const proMonthly = inr(SITE.pro.monthly);
+
+const rows = [
+  {
+    app: "Croodit",
+    freeLimit: `Free forever up to ${SITE.freeClients} clients (unlimited invoices & reminders)`,
+    paidFrom: `${proMonthly}/month or ${proYearly}/year (${SITE.pro.trialDays}-day trial)`,
+    upiAndWhatsapp: "PDF invoice + clickable https:// UPI pay link sent on your own WhatsApp",
+    bestFor: "Trainers, coaches, tutors and solo freelancers with repeating clients",
+  },
+  {
+    app: "Zoho Invoice",
+    freeLimit: "Free forever in India (up to 500 invoices/year, 2 users)",
+    paidFrom: "No paid tier for India plan",
+    upiAndWhatsapp: "Email-first with GST templates, quotes and payment gateway links",
+    bestFor: "B2B freelancers, agencies and consultants billing companies with GST",
+  },
+  {
+    app: "Riffit",
+    freeLimit: riffit.freeDescription,
+    paidFrom: `${inr(riffit.proMonthly)}/month or ${inr(riffit.proYearly)}/year`,
+    upiAndWhatsapp: "WhatsApp PDF invoice + UPI link; quotes and 3 free e-sign contracts",
+    bestFor: "Project-based freelancers sending fewer than 5 invoices a month",
+  },
+  {
+    app: "Bhar Do",
+    freeLimit: bhardo.freeDescription,
+    paidFrom: `${inr(bhardo.proMonthly)}/month (Founding: ${inr(bhardo.foundingYearly)}/year)`,
+    upiAndWhatsapp: "AI chat bot inside WhatsApp with UPI QR PDF invoices",
+    bestFor: "Hourly tutors and trainers logging 10 or fewer sessions a month on iPhone or Android",
+  },
+  {
+    app: "Vyapar",
+    freeLimit: vyapar.freeDescription,
+    paidFrom: `${inr(vyapar.androidSilverYearly)}/year (Android Silver)`,
+    upiAndWhatsapp: "GST billing, item inventory and automated WhatsApp reminders",
+    bestFor: "Shops, traders and freelancers selling physical stock",
+  },
+  {
+    app: "KhataStudio",
+    freeLimit: khatastudio.freeDescription,
+    paidFrom: "Free (no paid plan listed)",
+    upiAndWhatsapp: "Batch attendance, teacher payroll and Razorpay payment links",
+    bestFor: "Multi-teacher coaching centres needing attendance and P&L tracking",
+  },
+  {
+    app: "Fitqii",
+    freeLimit: fitqii.freeDescription,
+    paidFrom: `${inr(fitqii.proMonthly)}/month (Pro, up to ${fitqii.proClients} clients)`,
+    upiAndWhatsapp: "In-app coaching, workout/diet plans and fee collection",
+    bestFor: "Coaches whose clients are willing to install a separate fitness app",
+  },
+];
+
+const faqs = [
+  {
+    q: "What is the best free invoice app for a freelancer or solo trainer in India?",
+    a: `The best free invoice app depends on whether you run out of clients or monthly invoices first. Zoho Invoice is free forever in India (up to 500 invoices a year) for email-first B2B billing with Goods and Services Tax (GST) returns. Riffit gives 5 free invoices and 5 clients a month with quotes and contracts. Croodit is free forever for up to ${SITE.freeClients} clients with unlimited WhatsApp invoices, clickable Unified Payments Interface (UPI) pay links, and tap-to-send reminders on day 3, 7 and 10 (Croodit Pro is ${proMonthly}/month or ${proYearly}/year after a ${SITE.pro.trialDays}-day trial).`,
+  },
+  {
+    q: "Why does the difference between a client cap and an invoice cap matter?",
+    a: "If you are a project freelancer — a designer or photographer sending two or three invoices a month to new clients — an invoice-capped free plan like Riffit (5 invoices a month) fits well. If you are a Zumba trainer, yoga teacher or tutor with 6 recurring students who each pay monthly or per pack, a 5-invoice cap runs out in week one, whereas Croodit's 7-client free plan lets you send unlimited invoices, renewals and reminders to those 7 clients forever.",
+  },
+  {
+    q: "Can I use a free invoice app in India without a GST number?",
+    a: "Yes. A sole proprietor or freelancer below the ₹20 lakh annual services turnover threshold does not need GST registration to send an invoice. In Croodit, GST is optional and off by default, so your invoices carry no tax lines or GSTIN placeholder. If you later register for GST, you can switch it on per invoice and export monthly CA-ready summaries on Croodit Pro.",
+  },
+  {
+    q: "Which free invoice app works directly on WhatsApp without forcing clients to install anything?",
+    a: "Croodit, Riffit and Bhar Do all share PDF invoices and UPI payment details inside WhatsApp so your clients never download an app or create a login. Croodit is live on Android via Google Play (with iPhone on the waitlist) and never messages a client automatically — it notifies you on day 3, 7 and 10, and you tap Send from your own WhatsApp.",
+  },
+  {
+    q: "Are there hidden payment gateway fees when clients pay a free WhatsApp invoice?",
+    a: "Not when the app uses a standard UPI intent to your own UPI ID. Croodit is not a payment gateway: money goes straight from your client's Google Pay, PhonePe, Paytm or bank app to your own UPI ID, and Croodit takes zero cut. Apps that route payments through a third-party gateway like Razorpay or Zoho Payments may charge gateway transaction fees depending on the payment method.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    inLanguage: "en-IN",
+    datePublished: publishedISO,
+    dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
+    author: orgRef,
+    publisher: orgRef,
+    about: [
+      { "@type": "Thing", name: "Free invoice app" },
+      { "@type": "Thing", name: "Freelance invoicing India" },
+      { "@type": "Thing", name: "Unified Payments Interface (UPI)" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  breadcrumb([
+    ["Croodit", "/"],
+    ["Answers", "/answers"],
+    [crumb, path],
+  ]),
+];
+---
+
+<Base title={`${title} — Croodit`} description={description} path={path} schema={schema}>
+  <article class="wrap prose">
+    <nav class="eyebrow" aria-label="Breadcrumb" style="color:#6B4EFF">
+      <a href="/" style="color:inherit">Croodit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="/answers" style="color:inherit">Answers</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span>{crumb}</span>
+    </nav>
+    <h1>Free invoice app for freelancers and trainers in India</h1>
+    <p class="lede">
+      The best free invoice app in India depends on whether you bill companies by email or clients on WhatsApp.
+      Zoho Invoice is free forever for GST-ready email billing, Riffit gives 5 free invoices a month with
+      quotes, and Croodit is free forever for up to {SITE.freeClients} clients with unlimited WhatsApp invoices
+      and clickable Unified Payments Interface (UPI) pay links.
+    </p>
+    <p style="font-size:14px;color:var(--t-50)">
+      Last updated {updatedHuman} · Verified against each vendor's published Indian pricing and free-tier rules
+    </p>
+
+    <h2>Client cap vs. invoice cap: why most "free" plans run out</h2>
+    <p>
+      Almost every free invoicing app in India is genuinely free for one type of solo worker and restrictive for
+      another. Before you pick one, check what the free tier actually caps:
+    </p>
+    <ul>
+      <li>
+        <strong>Invoice-capped plans</strong> (like Riffit's 5 invoices/month or Bhar Do's 5 invoices and 10
+        sessions/month) fit project freelancers who send two or three high-value bills a month. For a tutor,
+        yoga teacher or Zumba trainer with 6 monthly clients, 5 invoices runs out in the first week.
+      </li>
+      <li>
+        <strong>Client-capped plans</strong> (like Croodit's free tier up to {SITE.freeClients} clients, or
+        Fitqii Starter up to {fitqii.freeClients} clients) fit recurring rosters. You can send unlimited
+        invoices, class-pack renewals and day 3, 7 and 10 reminders to those {SITE.freeClients} clients forever,
+        with no card and no expiry date.
+      </li>
+      <li>
+        <strong>Feature-capped or email-first plans</strong> (like Zoho Invoice's 500-invoices/year India plan
+        or Vyapar's basic mobile tier) give you generous document volume, but assume either formal B2B email
+        invoicing with Goods and Services Tax (GST) returns or shop inventory rather than quick WhatsApp + UPI
+        fee collection.
+      </li>
+    </ul>
+
+    <h2>Free invoice apps in India compared side by side</h2>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:15px">
+        <thead>
+          <tr style="text-align:left;border-bottom:1.5px solid var(--t-18)">
+            <th style="padding:10px 10px 10px 0">App</th>
+            <th style="padding:10px">Free tier</th>
+            <th style="padding:10px">Paid from</th>
+            <th style="padding:10px">WhatsApp &amp; UPI</th>
+            <th style="padding:10px 0 10px 10px">Best for</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr style="border-bottom:1px solid var(--t-10);vertical-align:top">
+              <td style="padding:10px 10px 10px 0"><strong>{r.app}</strong></td>
+              <td style="padding:10px">{r.freeLimit}</td>
+              <td style="padding:10px">{r.paidFrom}</td>
+              <td style="padding:10px">{r.upiAndWhatsapp}</td>
+              <td style="padding:10px 0 10px 10px">{r.bestFor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14px;color:var(--t-50);margin-top:10px">
+      Full side-by-side breakdowns and verification dates live on <a href="/compare">our comparison hub</a>.
+    </p>
+
+    <h2>Who each free invoice app fits — and who it doesn't</h2>
+    <p>
+      <strong>Croodit fits you if</strong> you are a solo trainer, coach, tutor, nutritionist or service
+      provider collecting fees on WhatsApp from up to {SITE.freeClients} recurring clients (or ready to upgrade
+      to Croodit Pro at {proMonthly}/month or {proYearly}/year after a {SITE.pro.trialDays}-day trial once you
+      add an {SITE.freeClients + 1}th client). Money goes straight to your own UPI ID with zero gateway fees,
+      GST is optional and off by default, and Croodit never messages a client automatically — it notifies you on
+      day 3, 7 and 10 and you tap Send.
+    </p>
+    <p>
+      <strong>Croodit is the wrong pick if</strong> you need an iPhone app today (Croodit is live on Android via
+      Google Play; iPhone is on the waitlist — <a href="/croodit-vs-bhar-do">Bhar Do</a> works inside WhatsApp
+      on iPhone today), if you send quotations and e-signed contracts (<a href="/croodit-vs-riffit">Riffit</a>
+      includes both), if you bill corporate clients by email with GSTR-1 exports (use Zoho Invoice or Refrens),
+      if you manage physical shop inventory (<a href="/vyapar-alternative-for-trainers-and-coaches">Vyapar</a>
+      costs less per year on Android), or if you run a multi-teacher coaching centre (<a
+      href="/croodit-vs-khatastudio">KhataStudio</a> is completely free).
+    </p>
+
+    <h2>Questions freelancers ask before picking a free invoice app</h2>
+    <div class="faq__list" style="margin-top:6px">
+      {faqs.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <MoreAnswers currentSlug="free-invoice-app-for-freelancers-in-india" />
+  </article>
+
+  <section class="wrap final">
+    <div class="final__box">
+      <div class="blob blob--violet anim-blobA" style="width:520px;height:520px;top:-260px;right:-160px;filter:blur(60px);opacity:.7"></div>
+      <div class="final__logo"><Mark id="p1" width={50} /></div>
+      <h2>Free for your first {SITE.freeClients} clients. <span>Paid only when your roster outgrows it.</span></h2>
+      <p>Unlimited WhatsApp invoices, clickable UPI pay links, and reminders you approve yourself.</p>
+      <div class="final__cta">
+        <a href={playLink(Astro.url.pathname, "final")} class="btn btn--lime">Get it on Google Play</a>
+        <a href={iphoneHref} class="btn btn--glass">{iphoneLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>
