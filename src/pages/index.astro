@@ -94,19 +94,20 @@ const schema = [
       <p class="badge"><span class="dot-live"></span>For trainers, coaches &amp; creators in India</p>
       <h1>Stop chasing clients for fees<span class="dot">.</span></h1>
       <p class="hero__sub">
-        Croodit sends your client a proper invoice on WhatsApp with a UPI pay link — in 30 seconds.
-        If they forget, one tap nudges them. You never type <i>"payment pending?"</i> again.
+        Send your client a proper invoice on WhatsApp with a UPI pay link — in 30 seconds.
+        Croodit tracks who paid and writes the nudge; you tap send. You never type <i>"payment pending?"</i> again.
       </p>
       <div class="hero__cta">
         <a href={playLink(Astro.url.pathname, "hero")} class="btn btn--ink">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#D9FF4A" aria-hidden="true"><path d={playSvg} /></svg>
           Get it on Google Play
         </a>
-        <p class="hero__fine">Free forever for up to {SITE.freeClients} clients.<br />No card. No GST needed.<br />On Android now. {SITE.appStoreUrl ? <a href={iphoneHref}>{iphoneLabel}</a> : <>On an iPhone? <a href={iphoneHref}>Join the waitlist</a>.</>}</p>
+        <p class="hero__fine">Free forever for up to {SITE.freeClients} clients.<br />No card. No GST needed.<br />On Android now. {SITE.appStoreUrl ? <a href={iphoneHref}>{iphoneLabel}</a> : <>On an iPhone? <a href={iphoneHref}>Join the waitlist</a> ({SITE.email}).</>}</p>
       </div>
       <ul class="hero__proof">
         <li><span class="tick">✓</span>Works with the WhatsApp you already use</li>
-        <li><span class="tick">✓</span>Any UPI app — GPay, PhonePe, Paytm</li>
+        <li><span class="tick">✓</span>Any UPI app — 0% fee, paid straight to you</li>
+        <li><span class="tick">✓</span>Nothing sends without you tapping send</li>
       </ul>
     </div>
 
@@ -317,6 +318,16 @@ const schema = [
         <p>Croodit is not a payment gateway. Clients pay your own UPI ID directly, and the money never passes through us.</p>
       </article>
     </div>
+    <div class="hero__cta">
+      <a href={playLink(Astro.url.pathname, "pricing")} class="btn btn--ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#D9FF4A" aria-hidden="true"><path d={playSvg} /></svg>
+        Start free on Google Play
+      </a>
+      <p class="hero__fine">
+        Free forever up to {SITE.freeClients} clients · No card required ·{" "}
+        {SITE.appStoreUrl ? <a href={iphoneHref}>{iphoneLabel}</a> : <>iPhone? <a href={iphoneHref}>Join the waitlist</a></>}
+      </p>
+    </div>
     <p class="lede" style="max-width:640px;font-size:16px">
       Croodit is not the cheapest option, and we won't pretend it is. Vyapar's mobile app is free for life, and
       Fitqii's free plan covers {fitqii.freeClients} clients to our {SITE.freeClients}. The difference is that you can read all of Croodit's
@@ -391,6 +402,11 @@ const schema = [
         </a>
         <a href={iphoneHref} class="btn btn--glass">{iphoneLabel}</a>
       </div>
+      {!SITE.appStoreUrl && (
+        <p style="font-size:13px;color:rgba(255,255,255,.55);margin:0">
+          iPhone waitlist: email <a href={iphoneHref} style="color:#D9FF4A">{SITE.email}</a> · No card · 0% cut of your fees · Nothing auto-sends
+        </p>
+      )}
     </div>
   </section>
 </Base>
