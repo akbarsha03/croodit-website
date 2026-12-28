@@ -12,8 +12,8 @@ const description =
   "An invoice app for photographers in India: send the booking advance and the balance as WhatsApp invoices with a UPI pay link, and send reminders yourself.";
 
 const publishedISO = "2026-09-16";
-const updatedISO = "2026-12-14";
-const updatedHuman = "14 December 2026";
+const updatedISO = "2026-12-28";
+const updatedHuman = "28 December 2026";
 
 const others = professions.filter((p) => p.slug !== "photographers");
 
@@ -53,7 +53,7 @@ const bookings = [
 const faqs = [
   {
     q: "Is there an invoice app for photographers in India that handles the booking advance and balance payment, or do I have to use a studio CRM or a GST billing app?",
-    a: `There is one: Croodit is built for solo photographers and videographers in India who are paid by families over UPI. Most results for this search are global photography CRMs priced in dollars and wired to Stripe or PayPal (HoneyBook, Studio Ninja, Plutio), or general GST billing apps built around items and stock (Vyapar, myBillBook, Zoho Invoice). Neither fits a booking paid in two parts over WhatsApp. Croodit saves your shoot packages once, sends the advance invoice when you lock the date and the balance invoice when it falls due — both under the same client with a UPI pay link to your own UPI ID — tracks what is outstanding across your diary, and drafts the reminder for you to send, never messaging a couple automatically. It is free for up to ${SITE.freeClients} clients, and Croodit Pro is ₹${SITE.pro.monthly} a month or ₹${SITE.pro.yearly.toLocaleString("en-IN")} a year after a ${SITE.pro.trialDays}-day free trial. It is on Android now; the iPhone app comes later.`,
+    a: `Yes — Croodit is built for solo photographers and videographers in India who bill families in stages over UPI. Most results for this search fall into three buckets: global photography CRMs priced in dollars and wired to Stripe or PayPal (Pixieset, HoneyBook, Dubsado, ShootPortal), Indian wedding studio CRMs built for multi-stage milestone pipelines like a 25% booking token, 30% pre-wedding, shoot-day clearance and album delivery with automated 18% GST (Knot Folio), or general GST billing apps built around items and stock (Vyapar, myBillBook, Zoho Invoice). Croodit takes a simpler route: save your shoot packages once, send the advance invoice when you lock the date and separate balance or album invoices when each milestone falls due — all under the same client with a clickable UPI pay link straight to your own UPI ID at 0% gateway cut. It has no contracts or e-signatures and leaves GST off by default, drafts day 3, 7 and 10 reminders for you to send (never messaging a couple automatically), and is free for up to ${SITE.freeClients} clients as a real trial, with Croodit Pro at ₹${SITE.pro.monthly} a month or ₹${SITE.pro.yearly.toLocaleString("en-IN")} a year after a ${SITE.pro.trialDays}-day free trial. Live on Android via Google Play; the iPhone app is on the waitlist.`,
   },
   {
     q: "I shoot weddings and take a 30% advance to block the date — how do I invoice that on WhatsApp without it looking casual?",
@@ -150,11 +150,13 @@ const schema = [
       at least two pieces separated by anything from a week to ten months.
     </p>
     <p>
-      That shape breaks the two tools photographers actually use. A spreadsheet handles the arithmetic but
-      not the asking, so the balance still gets raised as a WhatsApp message you rewrite four times. Billing
-      software built for shops — <strong>Vyapar</strong>, <strong>myBillBook</strong>,
-      <strong>Zoho Invoice</strong> — models items and stock, and wants you to be a business with a back
-      office rather than one person holding a Saturday in December.
+      That shape breaks the tools photographers usually try. A spreadsheet handles the arithmetic but
+      not the asking, so the balance still gets raised as a WhatsApp message you rewrite four times. Global
+      photography CRMs — <strong>Pixieset</strong>, <strong>HoneyBook</strong>, <strong>Dubsado</strong>,
+      <strong>ShootPortal</strong> — are priced in dollars and built around Stripe and email portals rather
+      than Indian UPI chats. Billing software built for shops — <strong>Vyapar</strong>,
+      <strong>myBillBook</strong>, <strong>Zoho Invoice</strong> — models items and stock, and wants you to
+      be a business with a back office rather than one person holding a Saturday in December.
     </p>
     <p>
       There is a third problem nobody warns you about: the advance makes you feel paid. You banked ₹25,000
@@ -216,6 +218,19 @@ const schema = [
       newborn and portrait work — billing families and individuals who pay you by UPI, this is built for
       you. It assumes one person shooting, editing and collecting, possibly with an assistant you pay
       outside the app.
+    </p>
+    <p>
+      <strong>If you run an Indian wedding studio that wants multi-stage milestone pipelines and contracts in one CRM</strong> —
+      for example a 25% booking token, 30% pre-wedding advance, shoot-day clearance and album delivery
+      stages with automated 18% GST splits and WhatsApp API dispatch — look at <strong>Knot Folio</strong>.
+      Croodit does not have a single multi-milestone deposit schedule or automated WhatsApp API sending: you
+      raise separate invoices per milestone when each stage is due, and you press send yourself.
+    </p>
+    <p>
+      <strong>If you need client galleries, questionnaires, or international Stripe/PayPal retainers</strong>,
+      a global photography CRM like <strong>Pixieset</strong>, <strong>HoneyBook</strong>,
+      <strong>Dubsado</strong> or <strong>ShootPortal</strong> is built for that workflow. Croodit is
+      invoicing and UPI payment tracking only, with a 0% cut straight to your own UPI ID.
     </p>
     <p>
       <strong>If a signed booking contract is what you actually need</strong>, Croodit does not have one.
