@@ -1,0 +1,264 @@
+---
+import Base from "../../layouts/Base.astro";
+import Mark from "../../components/Mark.astro";
+import MoreAnswers from "../../components/MoreAnswers.astro";
+import { SITE, playLink, iphoneHref, iphoneLabel } from "../../site";
+import { breadcrumb, orgRef } from "../../data/schema";
+import { vyapar, riffit, bhardo, inr } from "../../data/comparisons";
+
+const path = "/answers/simplest-invoicing-app-for-a-one-person-business";
+const crumb = "Simplest invoicing app for a one-person business";
+const title = "Simplest invoicing app for a one-person business";
+const description =
+  "What Indian solo trainers, tutors and freelancers actually need in a simple invoicing app — without inventory bloat, accounting jargon or auto-bots.";
+
+const publishedISO = "2026-12-30";
+const updatedISO = "2026-12-30";
+const updatedHuman = "30 December 2026";
+
+const proYearly = inr(SITE.pro.yearly);
+const proMonthly = inr(SITE.pro.monthly);
+
+const rows = [
+  {
+    setup: "Croodit",
+    builtFor: "One-person WhatsApp + UPI service rosters (trainers, coaches, tutors, creators)",
+    whatYouSkip: "No inventory, no charts of accounts, no GST setup unless you turn it on",
+    whereItBreaks: "Android only today (iPhone on waitlist); no quotes or e-sign contracts",
+    cost: `Free forever up to ${SITE.freeClients} clients; Pro ${proMonthly}/mo or ${proYearly}/yr (${SITE.pro.trialDays}-day trial)`,
+  },
+  {
+    setup: "Google Docs + Google Sheet",
+    builtFor: "2–5 clients a month when you want zero new apps",
+    whatYouSkip: "No app login, no subscription, total layout control",
+    whereItBreaks: "Manual invoice numbering, static QR screenshot, easy to stop updating at 12+ clients",
+    cost: "Free",
+  },
+  {
+    setup: "Zoho Invoice (India)",
+    builtFor: "B2B freelancers and agencies billing companies by email",
+    whatYouSkip: "No paid tier needed under 500 invoices/year",
+    whereItBreaks: "Email-first and GST-heavy UI; overkill if clients pay on WhatsApp",
+    cost: "Free forever up to 500 invoices/year",
+  },
+  {
+    setup: "Riffit",
+    builtFor: "Project freelancers sending custom quotes and contracts",
+    whatYouSkip: "No accounting suite or stock modules",
+    whereItBreaks: `${riffit.freeDescription} — runs out fast for monthly class rosters`,
+    cost: `${riffit.freeDescription}; Pro ${inr(riffit.proMonthly)}/mo or ${inr(riffit.proYearly)}/yr`,
+  },
+  {
+    setup: "Bhar Do",
+    builtFor: "Hourly tutors and trainers who prefer texting a WhatsApp chat bot",
+    whatYouSkip: "Works inside WhatsApp on iPhone and Android today",
+    whereItBreaks: `${bhardo.freeDescription}; less structured for prepaid pack countdowns`,
+    cost: `${bhardo.freeDescription}; Pro ${inr(bhardo.proMonthly)}/mo (${inr(bhardo.foundingYearly)}/yr founding)`,
+  },
+  {
+    setup: "Vyapar / myBillBook",
+    builtFor: "Retail shops, traders and businesses managing physical stock",
+    whatYouSkip: "Full GST filing and purchase ledgers built in",
+    whereItBreaks: "Stock, barcode and accounting tabs get in the way for a solo service provider",
+    cost: `Vyapar: ${vyapar.freeDescription}; Android Silver ${inr(vyapar.androidSilverYearly)}/yr`,
+  },
+];
+
+const faqs = [
+  {
+    q: "What is the simplest invoicing app for a one-person business in India?",
+    a: `For a solo service provider paid on WhatsApp and Unified Payments Interface (UPI), Croodit is built to take about 30 seconds: pick a client and a saved package, and send a PDF invoice with a clickable https:// UPI pay link from your own WhatsApp. It is free forever for up to ${SITE.freeClients} clients (Pro is ${proMonthly}/month or ${proYearly}/year after a ${SITE.pro.trialDays}-day trial). If you bill companies by email with Goods and Services Tax (GST) returns, Zoho Invoice is simpler for B2B; if you send fewer than four invoices a month, a Google Docs template plus a Google Sheet is simpler still.`,
+  },
+  {
+    q: "Why do Indian freelancers and trainers end up going back to Google Docs and Excel?",
+    a: "Across Indian freelancer and small-business forums, the same three complaints come up about mainstream billing apps: too many accounting and inventory tabs you never use, ads or clutter on mobile, and desktop-first workflows. A Google Docs template plus a spreadsheet beats bloated software at five clients. It only breaks around ten to twenty clients, when matching identical ₹2,000 or ₹2,500 UPI credits from family members' bank accounts to names takes an evening every month.",
+  },
+  {
+    q: "Do I have to set up GST, HSN/SAC codes or a chart of accounts to use a simple invoice app?",
+    a: "Not in Croodit. Most Indian solo trainers, yoga teachers, tutors and nutritionists are below the ₹20 lakh annual services GST threshold, so GST is optional and off by default. Your invoices carry your name, the client's name, the package, the amount and your UPI pay link — with no tax lines or GSTIN placeholders.",
+  },
+  {
+    q: "Will a simple invoicing app spam my clients with automated payment reminders?",
+    a: "Croodit never messages a client by itself. On day 3, 7 and 10 after an invoice is due, Croodit sends a notification to you with the reminder and pay link already drafted; you tap it and press send from your own WhatsApp. Automated bots are fine for anonymous e-commerce orders, not for someone you teach at 6am tomorrow.",
+  },
+  {
+    q: "Does Croodit take a percentage of my client payments or hold my money?",
+    a: "No. Croodit is not a payment gateway. Every pay link opens a standard UPI intent straight to your own UPI ID in Google Pay, PhonePe, Paytm or any bank app, with zero gateway cut. Croodit is live on Android via Google Play today, with the iPhone app on the waitlist.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    inLanguage: "en-IN",
+    datePublished: publishedISO,
+    dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
+    author: orgRef,
+    publisher: orgRef,
+    about: [
+      { "@type": "Thing", name: "Simple invoicing app" },
+      { "@type": "Thing", name: "One-person business India" },
+      { "@type": "Thing", name: "Unified Payments Interface (UPI)" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  breadcrumb([
+    ["Croodit", "/"],
+    ["Answers", "/answers"],
+    [crumb, path],
+  ]),
+];
+---
+
+<Base title={`${title} — Croodit`} description={description} path={path} schema={schema}>
+  <article class="wrap prose">
+    <nav class="eyebrow" aria-label="Breadcrumb" style="color:#6B4EFF">
+      <a href="/" style="color:inherit">Croodit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="/answers" style="color:inherit">Answers</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span>{crumb}</span>
+    </nav>
+    <h1>Simplest invoicing app for a one-person business in India</h1>
+    <p class="lede">
+      The simplest invoicing app for a one-person business in India depends on how clients pay you. For
+      trainers, coaches and tutors paid on WhatsApp and Unified Payments Interface (UPI), Croodit sends a PDF
+      invoice with a clickable pay link in 30 seconds without inventory or GST clutter — free up to{" "}
+      {SITE.freeClients} clients. For email-first B2B billing, Zoho Invoice fits better.
+    </p>
+    <p style="font-size:14px;color:var(--t-50)">
+      Last updated {updatedHuman} · Grounded in Indian solo-operator feedback and live vendor pricing
+    </p>
+
+    <h2>Why most "simple" billing apps still feel too heavy for one person</h2>
+    <p>
+      Ask Indian freelancers, tutors or trainers on Reddit or Quora what they use for invoices, and a surprising
+      number say they tried a billing app and went back to a Google Docs template and a Google Sheet. It is
+      not because they love spreadsheets — it is because mainstream billing software is built for a business
+      with a back office:
+    </p>
+    <ul>
+      <li>
+        <strong>Shop inventory and accounting tabs get in the way.</strong> Tools like{" "}
+        <a href="/vyapar-alternative-for-trainers-and-coaches">Vyapar</a> and myBillBook are great for retail
+        shops tracking stock, barcodes and purchase entries. When you sell a 12-class Zumba pack or monthly
+        tuition, those tabs are dead weight.
+      </li>
+      <li>
+        <strong>Email-first B2B tools miss how Indian clients actually pay.</strong> Zoho Invoice and Refrens
+        excel at formal corporate invoices with GSTIN fields and purchase-order terms. When your client is a
+        parent or a fitness student, an email PDF sits unread while the real conversation happens on WhatsApp.
+      </li>
+      <li>
+        <strong>The "Google Docs + Sheet" fallback breaks at about ten clients.</strong> At three clients,
+        copying an old PDF and checking your bank app takes five minutes. At fifteen clients paying the same
+        ₹2,000 or ₹2,500 monthly fee — often from a spouse's or parent's UPI ID — matching credits to names
+        from memory turns into an evening's work.
+      </li>
+    </ul>
+
+    <h2>Simple invoicing options for a one-person business, compared</h2>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:15px">
+        <thead>
+          <tr style="text-align:left;border-bottom:1.5px solid var(--t-18)">
+            <th style="padding:10px 10px 10px 0">Tool / setup</th>
+            <th style="padding:10px">Built for</th>
+            <th style="padding:10px">What you skip</th>
+            <th style="padding:10px">Where it breaks</th>
+            <th style="padding:10px 0 10px 10px">Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr style="border-bottom:1px solid var(--t-10);vertical-align:top">
+              <td style="padding:10px 10px 10px 0"><strong>{r.setup}</strong></td>
+              <td style="padding:10px">{r.builtFor}</td>
+              <td style="padding:10px">{r.whatYouSkip}</td>
+              <td style="padding:10px">{r.whereItBreaks}</td>
+              <td style="padding:10px 0 10px 10px">{r.cost}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14px;color:var(--t-50);margin-top:10px">
+      See the full side-by-side breakdown on <a href="/compare">our comparison hub</a>.
+    </p>
+
+    <h2>What a 30-second one-person workflow looks like in Croodit</h2>
+    <p>
+      Croodit strips invoicing down to the three things a solo service provider actually does every week:
+    </p>
+    <ol>
+      <li>
+        <strong>Pick the client and saved package.</strong> Your recurring batches, session packs or retainers
+        are saved once, so you never retype line items or tax settings (GST is optional and off by default).
+      </li>
+      <li>
+        <strong>Tap to open WhatsApp with the PDF and clickable UPI link.</strong> Croodit writes the message,
+        attaches the numbered invoice PDF and includes a hosted <code>https://</code> pay link that opens
+        Google Pay, PhonePe, Paytm or any bank app straight to your own UPI ID with zero gateway cut.
+      </li>
+      <li>
+        <strong>See who is pending and approve reminders yourself.</strong> One pending list replaces your
+        spreadsheet. On day 3, 7 and 10 Croodit notifies you with the reminder drafted — it never messages a
+        client automatically, so nothing leaves your phone until you tap Send.
+      </li>
+    </ol>
+
+    <h2>Who Croodit is for — and who should use something else</h2>
+    <p>
+      <strong>Croodit fits your one-person business if</strong> you teach, coach, tutor or consult for
+      individuals who pay you on WhatsApp and UPI, and you want a clean pending list without learning
+      accounting software. It is free forever for up to {SITE.freeClients} clients, and Croodit Pro is{" "}
+      {proMonthly}/month or {proYearly}/year after a {SITE.pro.trialDays}-day trial.
+    </p>
+    <p>
+      <strong>Use something else if</strong> you send fewer than four invoices a month (a Google Doc + Sheet is
+      faster than installing anything), if you need an iPhone app today (Croodit is live on Android via Google
+      Play with iPhone on the waitlist — <a href="/croodit-vs-bhar-do">Bhar Do</a> runs inside WhatsApp on
+      iPhone), if you need quotations and e-signed contracts (<a href="/croodit-vs-riffit">Riffit</a> includes
+      both), if you bill companies by email with GST returns (use Zoho Invoice or Refrens), or if you manage
+      physical retail stock (<a href="/vyapar-alternative-for-trainers-and-coaches">Vyapar</a> costs less per
+      year on Android).
+    </p>
+
+    <h2>Questions solo operators ask before switching from spreadsheets</h2>
+    <div class="faq__list" style="margin-top:6px">
+      {faqs.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <MoreAnswers current={path.replace("/answers/", "")} />
+  </article>
+
+  <section class="wrap final">
+    <div class="final__box">
+      <div class="blob blob--violet anim-blobA" style="width:520px;height:520px;top:-260px;right:-160px;filter:blur(60px);opacity:.7"></div>
+      <div class="final__logo"><Mark id="p1" width={50} /></div>
+      <h2>Skip the accounting suite. <span>Just send the invoice and get paid.</span></h2>
+      <p>Free forever up to {SITE.freeClients} clients. You still press send — always.</p>
+      <div class="final__cta">
+        <a href={playLink(Astro.url.pathname, "final")} class="btn btn--lime">Get it on Google Play</a>
+        <a href={iphoneHref} class="btn btn--glass">{iphoneLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>
