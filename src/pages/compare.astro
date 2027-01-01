@@ -11,6 +11,7 @@ import {
   bhardo,
   khatastudio,
   groverhq,
+  zohoInvoice,
   inr,
   verifiedDate,
   verifiedHuman,
@@ -20,10 +21,10 @@ const path = "/compare";
 const crumb = "Compare";
 const title = "Invoicing apps for trainers, coaches & tutors";
 const description =
-  "Software that runs your classes, or just gets you paid? Vyapar, Fitqii, Riffit, Bhar Do, KhataStudio, Reminders by GroverHQ and Croodit, priced from each site.";
+  "Software that runs your classes, or just gets you paid? Vyapar, Fitqii, Riffit, Bhar Do, KhataStudio, Zoho Invoice, GroverHQ and Croodit, priced from each site.";
 
 const publishedISO = "2026-09-24";
-const updatedISO = [verifiedDate, vyapar.verified, bhardo.verified, riffit.verified, khatastudio.verified, groverhq.verified].sort().at(-1)!;
+const updatedISO = [verifiedDate, vyapar.verified, bhardo.verified, riffit.verified, khatastudio.verified, groverhq.verified, zohoInvoice.verified].sort().at(-1)!;
 const updatedHuman = new Date(updatedISO).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 
@@ -65,6 +66,12 @@ const shapes = [
     "Free Android payment and renewal reminder utility",
     groverhq.name,
     comparisons[5].href,
+  ],
+  [
+    "Invoices companies against purchase orders by email, or needs GSTR-1 filing and a client portal",
+    "Email-first B2B and GST invoicing software",
+    zohoInvoice.name,
+    comparisons[6].href,
   ],
   [
     "Comes to class, and pays the same fee again next month",
@@ -118,6 +125,13 @@ const prices = [
     groverhq.usableToday,
   ],
   [
+    zohoInvoice.name,
+    zohoInvoice.freeDescription,
+    "₹0 forever in India (up to 500 invoices/year); upgrade to Zoho Books beyond that",
+    zohoInvoice.sendsReminder,
+    zohoInvoice.usableToday,
+  ],
+  [
     "Croodit",
     `Free forever up to ${SITE.freeClients} clients, unlimited invoices`,
     `₹${SITE.pro.monthly} a month or ₹${yearly} a year, after a ${SITE.pro.trialDays}-day trial`,
@@ -147,8 +161,8 @@ const faqs = [
     a: `With ${fitqii.name}, yes — the product is built around your client being inside its app, and that is where fees are collected, through a payment gateway you connect. With Croodit, no. Your client gets a WhatsApp message from your number with a PDF invoice and a Unified Payments Interface (UPI) pay link, and pays from Google Pay, PhonePe, Paytm, BHIM or their bank app, straight into your UPI ID. Croodit is not a payment gateway, holds nothing and takes no cut.`,
   },
   {
-    q: "Why aren't myBillBook, Khatabook, Zoho Invoice or Refrens on this page?",
-    a: "Because we have not compared them properly yet, and this page only lists comparisons whose figures we have read from the company's own site. Each of them is a real option. Zoho Invoice and Refrens suit invoicing companies against purchase orders, and myBillBook and Khatabook are ledger and billing apps for shops. They will appear here when there is a page behind them, not before.",
+    q: "Why aren't myBillBook, Khatabook or Refrens on this page?",
+    a: "Because we have not compared them properly yet, and this page only lists comparisons whose figures we have read from the company's own site. Each of them is a real option. Refrens suits invoicing companies against purchase orders, and myBillBook and Khatabook are ledger and billing apps for shops. They will appear here when there is a page behind them, not before.",
   },
   {
     q: "Can I use Croodit today?",
@@ -341,8 +355,8 @@ const schema = [
     </p>
     <p>
       <strong>If you invoice companies against purchase orders,</strong> you want email delivery, payment
-      terms and an audit trail. Refrens and Zoho Invoice are built for that. A WhatsApp message will not
-      speed up a company's accounts payable cycle.
+      terms and an audit trail. Refrens and <a href="/croodit-vs-zoho-invoice">Zoho Invoice</a> are built for
+      that. A WhatsApp message will not speed up a company's accounts payable cycle.
     </p>
 
     <h2>Every comparison</h2>

@@ -1,0 +1,269 @@
+---
+import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
+import MoreComparisons from "../components/MoreComparisons.astro";
+import { SITE, playLink, iphoneHref, iphoneLabel } from "../site";
+import { breadcrumb, orgRef } from "../data/schema";
+import { zohoInvoice } from "../data/comparisons";
+import { professions } from "../data/professions";
+
+const path = "/croodit-vs-zoho-invoice";
+const crumb = "Croodit vs Zoho Invoice";
+const title = "Croodit vs Zoho Invoice: solo billing in India";
+const description =
+  "Zoho Invoice is ₹0 forever in India up to 500 invoices/year with GST filing and iOS/web apps. Compare it with Croodit for WhatsApp + UPI solo billing.";
+
+const publishedISO = "2027-01-01";
+const updatedISO = zohoInvoice.verified;
+const updatedHuman = zohoInvoice.verifiedHuman;
+
+const yearly = SITE.pro.yearly.toLocaleString("en-IN");
+
+const rows = [
+  [
+    "Price in India",
+    `₹0 forever — up to ${zohoInvoice.freeInvoicesYearly} invoices/year, ${zohoInvoice.freeUsers} users and ${zohoInvoice.freeProjects} projects ("Powered by Zoho Invoice" branding).`,
+    `Free forever for up to ${SITE.freeClients} clients with unlimited invoices. Croodit Pro is ₹${SITE.pro.monthly}/month or ₹${yearly}/year after a ${SITE.pro.trialDays}-day free trial.`,
+  ],
+  [
+    "Built for",
+    "B2B freelancers, consultancies, agencies and GST-registered small businesses billing companies by email or portal.",
+    "Solo Indian trainers, coaches, tutors and creators paid personally by clients over WhatsApp and Unified Payments Interface (UPI).",
+  ],
+  [
+    "How UPI payment works",
+    "Online UPI, cards and net banking run through an integrated payment gateway you connect (such as Zoho Payments, Cashfree or Easebuzz), plus manual offline payment logging.",
+    "Generates a hosted https:// pay link that stays clickable inside WhatsApp and opens Google Pay, PhonePe, Paytm or BHIM straight to your own UPI ID — 0% gateway fee.",
+  ],
+  [
+    "Who sends payment reminders",
+    "Zoho Invoice sends automated payment reminders by email (and supports WhatsApp sharing) on schedules you configure.",
+    "Croodit never messages a client by itself. On day 3, 7 and 10 it notifies you with the reminder written; you read it, edit it, and tap Send from your own WhatsApp.",
+  ],
+  [
+    "Class packs & session tracking",
+    "No class-pack or session-pack countdown. Offers project time tracking and recurring invoice schedules instead.",
+    "Counts down prepaid class packs and session packs from attendance (e.g., 12 classes bought, 9 used, 3 left) with renewal prompts before zero, plus per-client saved rates.",
+  ],
+  [
+    "GST, quotes & portals",
+    "Full GST invoices, GSTR-1 filing, e-way bill delivery challans, quotes, credit notes and a self-service customer portal.",
+    "Optional GST per invoice (off by default) and monthly CA-ready exports (Excel, PDF, Tally) on Pro. No quotes, no e-way bills, and no client portal.",
+  ],
+  [
+    "Inactivity & data policy",
+    `Accounts inactive for over ${zohoInvoice.inactivityDays} days have associated data deleted in the following 20 days (with prior email notice).`,
+    "Client roster, packages and invoice history stay in your account across Android devices with CA-ready exports.",
+  ],
+  [
+    "Platform",
+    "Web, Android, iOS (iPhone/iPad), Windows and Mac.",
+    SITE.appStoreUrl
+      ? "Android and iPhone apps."
+      : "Android app live on Google Play. iPhone comes later — waitlist only.",
+  ],
+];
+
+const faqs = [
+  {
+    q: "Zoho Invoice is ₹0 forever in India up to 500 invoices a year. Why would anyone pay ₹1,599/year for Croodit Pro?",
+    a: `If you invoice companies by email, need GSTR-1 filing, or are comfortable configuring payment gateways and customer portals, you should use Zoho Invoice — ₹0 for ${zohoInvoice.freeInvoicesYearly} invoices/year beats paying ₹${yearly}/year. You pay for Croodit Pro (₹${SITE.pro.monthly}/month or ₹${yearly}/year after a ${SITE.pro.trialDays}-day trial, once you pass ${SITE.freeClients} free clients) when your bottleneck is speed and fit: 30-second WhatsApp invoices with clickable https:// UPI links straight to your own UPI ID (no gateway setup), class-pack countdowns, per-client saved rates, and day 3/7/10 reminders that wait for your tap.`,
+  },
+  {
+    q: "Can Zoho Invoice send invoices on WhatsApp with a UPI link?",
+    a: "Yes — Zoho Invoice supports sharing invoices via WhatsApp and collecting UPI, cards or net banking through integrated payment gateways like Zoho Payments, Cashfree or Easebuzz. The trade-off is setup and channel fit: Zoho Invoice is designed around email, portals and gateway merchant onboarding, whereas Croodit puts a hosted https:// UPI link straight to your personal or business UPI ID inside a WhatsApp message in 30 seconds without a payment gateway.",
+  },
+  {
+    q: "Which one is better if I teach Zumba, yoga, personal training or tuition classes in India?",
+    a: `Croodit fits better if your clients are individuals paying monthly or buying 12-session packs on WhatsApp, because Zoho Invoice does not count down class packs from attendance and treats every student like a B2B customer account. If you also invoice schools, studios or corporate wellness teams against purchase orders and need quotes or GSTR-1 filing, Zoho Invoice is the stronger choice.`,
+  },
+  {
+    q: "Can I use Croodit on an iPhone or desktop like Zoho Invoice?",
+    a: SITE.appStoreUrl
+      ? "Yes — both Zoho Invoice and Croodit are available on iOS and Android (Zoho Invoice also runs on Web, Windows and Mac)."
+      : "Not yet. Zoho Invoice works on iPhone, iPad, Android, Windows, Mac and any web browser today. Croodit is live on Android via Google Play, with an iPhone waitlist open while the iOS app is being built — and no desktop web app.",
+  },
+  {
+    q: "What happens if I only send a few invoices a year and leave the app untouched?",
+    a: `On Zoho Invoice India's FAQ, accounts left inactive for over ${zohoInvoice.inactivityDays} days have their associated data deleted in the following 20 days after prior notice. Croodit does not auto-delete inactive rosters, though if you only bill 1–2 corporate clients a quarter, logging into Zoho Invoice periodically or exporting backups keeps everything safe.`,
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    inLanguage: "en-IN",
+    datePublished: publishedISO,
+    dateModified: updatedISO,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${path}` },
+    author: orgRef,
+    publisher: orgRef,
+    about: [
+      { "@type": "SoftwareApplication", name: "Zoho Invoice", applicationCategory: "BusinessApplication" },
+      { "@type": "Thing", name: "WhatsApp Invoicing" },
+      { "@type": "Thing", name: "Unified Payments Interface (UPI)" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  breadcrumb([
+    ["Croodit", "/"],
+    ["Compare", "/compare"],
+    [crumb, path],
+  ]),
+];
+---
+
+<Base title={`${title} — Croodit`} description={description} path={path} schema={schema}>
+  <article class="wrap prose">
+    <nav class="eyebrow" aria-label="Breadcrumb" style="color:#6B4EFF">
+      <a href="/" style="color:inherit">Croodit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="/compare" style="color:inherit">Compare</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span>{crumb}</span>
+    </nav>
+    <h1>Croodit vs Zoho Invoice</h1>
+    <p class="lede">
+      Zoho Invoice is ₹0 forever in India for up to {zohoInvoice.freeInvoicesYearly} invoices a year, with
+      full GST filing, client portals, time tracking, and iOS, Android and web apps. Croodit is a
+      WhatsApp-first Android app for solo trainers, coaches and tutors who want 30-second invoices with
+      direct Unified Payments Interface (UPI) links, class-pack countdowns and tap-to-send reminders.
+    </p>
+    <p style="font-size:14px;color:var(--t-50)">
+      Published {updatedHuman} · Every Zoho Invoice detail below was read from zoho.com/in/invoice/pricing/ on that date
+    </p>
+
+    <h2>The honest headline: Zoho Invoice is free up to 500 invoices a year</h2>
+    <p>
+      Start with the part no comparison should bury: in India, <strong>Zoho Invoice costs ₹0 forever</strong>{" "}
+      up to {zohoInvoice.freeInvoicesYearly} invoices a year, {zohoInvoice.freeUsers} users and{" "}
+      {zohoInvoice.freeProjects} projects (with subtle "Powered by Zoho Invoice" branding). It also runs on
+      iPhone, Android, Windows, Mac and the web today, while Croodit is live on Android via Google Play with
+      iPhone on the waitlist.
+    </p>
+    <p>
+      If you bill fewer than {zohoInvoice.freeInvoicesYearly} invoices a year and are happy setting up a B2B
+      invoicing suite, Zoho Invoice is cheaper than Croodit Pro (₹{SITE.pro.monthly}/month or ₹{yearly}/year
+      after {SITE.freeClients} free clients). The difference is not price — it is whether you are running a
+      B2B desk or a solo WhatsApp roster.
+    </p>
+
+    <h2>What Zoho Invoice does that Croodit does not</h2>
+    <p>
+      Zoho Invoice is built for freelancers, consultancies, agencies and GST-registered businesses that bill
+      other businesses. Its India edition includes capabilities Croodit deliberately leaves out:
+    </p>
+    <ul>
+      {zohoInvoice.features.map((f) => (
+        <li>{f}</li>
+      ))}
+      <li>Automated payment reminders and recurring invoice schedules</li>
+      <li>Integrations with Zoho CRM, Zoho Books and Zoho Analytics</li>
+    </ul>
+
+    <h2>What Croodit does that Zoho Invoice does not</h2>
+    <p>
+      Croodit is built for solo service providers paid personally by individuals — Zumba and fitness trainers,
+      yoga teachers, tutors, nutritionists, photographers and makeup artists:
+    </p>
+    <ul>
+      <li><strong>Zero gateway setup, 0% cut:</strong> generates a hosted <code>https://</code> pay link (staying clickable inside WhatsApp) that opens Google Pay, PhonePe, Paytm or BHIM straight to your own UPI ID — no Zoho Payments, Cashfree or Easebuzz onboarding required.</li>
+      <li><strong>Class packs &amp; session packs:</strong> counts down 8-, 12- or 24-session packs from attendance with a renewal prompt before zero, plus per-client saved rates.</li>
+      <li><strong>Tap-to-send reminders only:</strong> Croodit never messages a client automatically. On day 3, 7 and 10 it notifies <em>you</em> with the message written so you never send an awkward automated chaser to someone you teach tomorrow morning.</li>
+      <li><strong>No client portal or accounting clutter:</strong> GST is optional and off by default, and clients never log into a portal — they just tap the UPI link in WhatsApp.</li>
+    </ul>
+
+    <h2>Zoho Invoice and Croodit, side by side</h2>
+    <table>
+      <thead>
+        <tr><th>&nbsp;</th><th>Zoho Invoice (India)</th><th>Croodit</th></tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, z, c]) => (
+          <tr><td><strong>{label}</strong></td><td>{z}</td><td>{c}</td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Where Zoho Invoice is the better choice — honestly</h2>
+    <ul>
+      <li><strong>You invoice companies, agencies or schools against purchase orders.</strong> Corporate accounts payable teams want emailed PDFs, payment terms, GSTINs and a formal trail — not a WhatsApp nudge.</li>
+      <li><strong>You file GSTR-1 or need e-way bills and quotes.</strong> Zoho Invoice includes GST return filing, delivery challans, credit notes and quotations at ₹0.</li>
+      <li><strong>You need an iPhone or desktop web app today.</strong> Zoho Invoice runs on Web, iOS, Mac, Windows and Android; Croodit is Android-only for now.</li>
+      <li><strong>You track project hours and business expenses in detail for clients.</strong> Zoho Invoice includes timesheets and project billing.</li>
+    </ul>
+
+    <h2>Where Croodit fits instead</h2>
+    <p>
+      If you teach 15–40 regulars in a month and collect ₹1,500–₹12,000 per person over UPI, Zoho Invoice
+      quickly feels like bringing an accounts department to a WhatsApp chat. You do not need customer portals,
+      e-way bills, GSTR-1 APIs or gateway KYC — you need to tap a client, pick their saved pack, send a PDF
+      and clickable UPI link in 30 seconds, and know who still owes you before tomorrow's class.
+    </p>
+    <p>
+      Croodit gives you that roster for free up to {SITE.freeClients} clients (unlimited invoices), and Croodit
+      Pro is ₹{SITE.pro.monthly}/month or ₹{yearly}/year after a {SITE.pro.trialDays}-day free trial — with
+      monthly CA-ready exports (Excel, PDF, Tally) when tax season arrives.
+    </p>
+
+    <h2>Who should pick which</h2>
+    <p>
+      <strong>Pick Zoho Invoice</strong> if you bill companies by email, need GSTR-1 filing, quotes, time
+      tracking or an iPhone/web app today, and send under {zohoInvoice.freeInvoicesYearly} invoices a year.
+    </p>
+    <p>
+      <strong>Pick Croodit</strong> if you are a solo trainer, coach, tutor or creator paid by individuals over
+      WhatsApp and UPI who wants direct 0%-fee pay links, class-pack countdowns and tap-to-send reminders.
+    </p>
+    <p>
+      <strong>Still deciding?</strong> See{" "}
+      <a href="/answers/free-invoice-app-for-freelancers-in-india">our breakdown of free invoice apps in India</a>,{" "}
+      <a href="/answers/simplest-invoicing-app-for-a-one-person-business">the simplest invoicing apps for a one-person business</a>,
+      or browse <a href="/for">who Croodit is built for</a> across{" "}
+      {professions.map((p, i) => (
+        <span>{i > 0 ? (i === professions.length - 1 ? " and " : ", ") : ""}<a href={`/for/${p.slug}`}>{p.slug === "zumba-trainers" ? p.label : p.label.toLowerCase()}</a></span>
+      ))}.
+    </p>
+
+    <h2>Questions people ask before they choose</h2>
+    <div class="faq__list" style="margin-top:6px">
+      {faqs.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <p style="font-size:14px;color:var(--t-50)">
+      Zoho Invoice is a product of Zoho Corporation and is not affiliated with Croodit. Everything above was
+      read from zoho.com/in/invoice/pricing/ on {updatedHuman} and may have changed since.
+    </p>
+
+    <MoreComparisons current="croodit-vs-zoho-invoice" />
+  </article>
+
+  <section class="wrap final">
+    <div class="final__box">
+      <div class="blob blob--violet anim-blobA" style="width:520px;height:520px;top:-260px;right:-160px;filter:blur(60px);opacity:.7"></div>
+      <div class="final__logo"><Mark id="a1" width={50} /></div>
+      <h2>Want WhatsApp invoicing without the B2B suite? <span>Croodit.</span></h2>
+      <p>Free forever for up to {SITE.freeClients} clients. Your packages, your UPI, your WhatsApp.</p>
+      <div class="final__cta">
+        <a href={playLink(Astro.url.pathname, "final")} class="btn btn--lime">Get it on Google Play</a>
+        <a href={iphoneHref} class="btn btn--glass">{iphoneLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>
