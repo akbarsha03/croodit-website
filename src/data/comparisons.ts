@@ -255,6 +255,40 @@ export const groverhq = {
   ] as const,
 } as const;
 
+/**
+ * Zoho Invoice (India) — email-first B2B and GST invoicing software.
+ * Source: zoho.com/in/invoice/pricing/ read on `verified`.
+ * ₹0 forever in India: up to 500 invoices/year, 2 users, 3 projects, "Powered by Zoho Invoice"
+ * branding. Data retention policy: accounts inactive for over 180 days are scheduled for deletion
+ * in the following 20 days (with prior notice). Supports GST-compliant invoices, GSTR-1 filing,
+ * e-way bill delivery challans, quotes, recurring invoices, time tracking, expense logging,
+ * customer portal, WhatsApp/email sharing, automated reminders, and UPI/cards/netbanking via
+ * integrated payment gateways (e.g. Zoho Payments, Cashfree, Easebuzz).
+ */
+export const zohoInvoice = {
+  name: "Zoho Invoice",
+  url: "https://www.zoho.com/in/invoice/",
+  verified: "2027-01-01",
+  verifiedHuman: "1 January 2027",
+  freeInvoicesYearly: 500,
+  freeUsers: 2,
+  freeProjects: 3,
+  inactivityDays: 180,
+  freeDescription:
+    '₹0 forever in India — up to 500 invoices/year, 2 users and 3 projects ("Powered by Zoho Invoice" branding)',
+  sendsReminder:
+    "Zoho Invoice sends automated payment reminders (and supports email or WhatsApp sharing)",
+  usableToday: "Yes — Web, Android, iOS, Windows and Mac",
+  features: [
+    "GST-compliant invoices, credit notes, quotes and e-way bill delivery challans",
+    "Direct GSTR-1 filing and GSTR-3B export",
+    "Up to 500 invoices/year, 2 users and 3 projects at ₹0 forever in India",
+    "Self-service customer portal for clients to view invoices, quotes and payment history",
+    "Time tracking, project billing, recurring invoices and business expense logging",
+    "Online UPI, card and net banking collection via integrated payment gateways (Zoho Payments, Cashfree, Easebuzz)",
+  ] as const,
+} as const;
+
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
@@ -319,5 +353,14 @@ export const comparisons = [
     blurb:
       "Reminders by GroverHQ is a free, ad-supported Android utility for tap-to-send WhatsApp and SMS payment reminders — no sign-up, CSV import, and one-time ad removal. Read it if you only want scheduled text nudges without PDF invoices.",
     competitor: groverhq,
+  },
+  {
+    slug: "croodit-vs-zoho-invoice",
+    href: "/croodit-vs-zoho-invoice",
+    name: "Croodit vs Zoho Invoice",
+    pole: "The email-first B2B invoicing pole",
+    blurb:
+      "Zoho Invoice is ₹0 forever in India up to 500 invoices a year, with GST filing, client portals, time tracking and iOS/Android/Web apps. Read it if you invoice companies or want a free B2B suite.",
+    competitor: zohoInvoice,
   },
 ] as const;
